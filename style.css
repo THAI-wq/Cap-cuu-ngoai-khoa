@@ -691,3 +691,8 @@ button:disabled { opacity: 0.42; cursor: not-allowed; }
   .stretcher-row { flex-direction: column; text-align: center; }
   .bar-group button { min-width: 96px; font-size: 0.78rem; padding: 8px 6px; }
 }
+/* 2-column diagnosis grid for 8 cases */
+.gate-diag-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (max-width: 600px) {
+  .gate-diag-grid { grid-template-columns: 1fr; }
+}
