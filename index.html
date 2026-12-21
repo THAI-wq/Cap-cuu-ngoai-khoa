@@ -3,17 +3,17 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Trực Đêm Ngoại Khoa — Thẻ bài Điều tra Ca lâm sàng</title>
+  <title>Trực Đêm Ngoại Khoa v2.0 — Quy trình Cấp cứu 5 chặng</title>
   <link rel="stylesheet" href="./style.css">
 </head>
 <body>
   <header class="topbar">
     <div class="brand">
       <span class="pulse-dot"></span>
-      <span>TRỰC ĐÊM NGOẠI KHOA</span>
+      <span>TRỰC ĐÊM NGOẠI KHOA v2.0</span>
     </div>
     <div class="topbar-actions">
-      <button id="btn-sound" class="btn-ghost" type="button">🔇 Âm thanh: Tắt</button>
+      <button id="btn-sound" class="btn-ghost" type="button">🔇 Tắt tiếng</button>
       <button id="btn-home" class="btn-ghost" type="button">Trang chủ</button>
     </div>
   </header>
@@ -23,17 +23,19 @@
   <!-- START SCREEN -->
   <main id="screen-start" class="container">
     <section class="hero-card">
-      <p class="eyebrow">● MONITOR ONLINE · 02:00 AM</p>
+      <p class="eyebrow">● MONITOR ONLINE · 02:00 AM · KIỂU A (SVG)</p>
       <h1>Bóng ma 2 giờ sáng</h1>
       <p class="subtitle">
-        3 bệnh nhân vào cấp cứu với triệu chứng đau thượng vị giống hệt nhau.
-        Dùng thẻ bài điều tra, đọc manh mối và chốt quyết định trước khi giờ vàng khép lại.
+        Đi trọn quy trình cấp cứu thực chiến từ cửa nhận bệnh đến lúc rạch da trên bàn mổ —
+        cùng ê-kíp ĐD. Lan, bệnh nhân, người nhà và BS. Hùng Trưởng tua Ngoại/Gây mê.
       </p>
 
+      <div id="cast-preview" class="cast-preview"></div>
+
       <div class="rules-mini">
-        <div><strong>• Mỗi lượt:</strong> Có <strong>3 AP</strong> và rút <strong>5 lá bài</strong>. Cân não giữa hỏi khám, chỉ định CLS (có độ trễ Pending) và hồi sức.</div>
-        <div><strong>• Cảnh báo thực chiến:</strong> Đẩy đi chụp <strong>CTA bụng</strong> khi huyết áp tâm thu <strong>&lt; 90 mmHg</strong> sẽ gây tụt áp ngay trên bàn chụp!</div>
-        <div><strong>• Thắng kép:</strong> Vừa <strong>chốt đúng chẩn đoán</strong> vừa chọn đúng <strong>Chuyển mổ cấp cứu</strong> hay <strong>Điều trị bảo tồn (ICU)</strong> khi sinh hiệu &gt; 0.</div>
+        <div><strong>• 5 chặng đổi bối cảnh:</strong> (1) ABCDE → (2) Sơ đồ cơ thể tương tác → (3) CLS &amp; Vận chuyển → (4) Cổng Gây mê &amp; Ký cam kết → (5) Phòng mổ / ICU.</div>
+        <div><strong>• Phiếu kết quả trực quan:</strong> Tự đọc dải ECG rung nhĩ, X-quang liềm hơi, siêu âm POCUS, CTA bụng và phiếu xét nghiệm có đánh dấu cao/thấp.</div>
+        <div><strong>• Cửa ải thực tế:</strong> Đẩy chụp CT khi HA &lt; 90 hoặc quên gắn monitor sẽ gặp biến cố hành lang; thiếu đông máu/huyết động sẽ bị BS. Hùng chặn trước cửa mổ!</div>
       </div>
 
       <button id="btn-random-case" class="btn-primary" type="button">
@@ -56,106 +58,78 @@
 
   <!-- GAME SCREEN -->
   <main id="screen-game" class="container game-container hidden">
-    <section class="panel">
-      <div class="monitor-head">
-        <div class="case-meta">
-          <span id="case-title">Ca trực</span>
-          <span id="turn-badge" class="turn-badge">Lượt 1 / 7</span>
+    <section class="stage-monitor">
+      <div id="stage-stepper" class="stage-stepper"></div>
+      <div class="monitor-strip">
+        <div class="vital-pills">
+          <span id="vital-clock" class="vpill clock">🕒 02:00</span>
+          <span id="vital-hp" class="vpill good">SH 76</span>
+          <span id="vital-bp" class="vpill warn">HA 86/56</span>
+          <span id="vital-hr" class="vpill">M 115</span>
+          <span id="vital-spo2" class="vpill">SpO₂ 95%</span>
+          <span id="vital-rep" class="vpill">Uy tín 100</span>
         </div>
-        <div class="intent-badge" id="intent-text">Diễn tiến kế...</div>
+        <div id="mini-ecg" class="mini-ecg" aria-hidden="true">
+          <svg viewBox="0 0 300 36" preserveAspectRatio="none">
+            <polyline id="mini-ecg-line" fill="none" stroke="#3fb950" stroke-width="2" points="0,18 300,18"/>
+          </svg>
+        </div>
       </div>
+      <div id="intent-line" class="intent-line"></div>
+    </section>
 
-      <p id="complaint-text" class="complaint"></p>
-
-      <div id="ecg-strip" class="ecg-strip" aria-hidden="true">
-        <svg viewBox="0 0 800 50" preserveAspectRatio="none">
-          <polyline
-            id="ecg-line"
-            fill="none"
-            stroke="#3fb950"
-            stroke-width="2"
-            points="0,28 50,28 60,24 68,28 85,28 92,34 98,6 106,42 114,28 135,28 148,19 162,28 200,28
-                    250,28 260,24 268,28 285,28 292,34 298,6 306,42 314,28 335,28 348,19 362,28 400,28
-                    450,28 460,24 468,28 485,28 492,34 498,6 506,42 514,28 535,28 548,19 562,28 600,28
-                    650,28 660,24 668,28 685,28 692,34 698,6 706,42 714,28 735,28 748,19 762,28 800,28" />
-        </svg>
+    <section class="scene-panel">
+      <div class="scene-grid">
+        <div id="char-left" class="char-slot"></div>
+        <div id="scene-center" class="scene-center"></div>
+        <div id="char-right" class="char-slot"></div>
       </div>
-
-      <div class="vitals-grid">
-        <div class="vital-box">
-          <div class="vital-label">Sinh hiệu / Ổn định</div>
-          <div id="vital-hp" class="vital-value vital-green">76 / 100</div>
-          <div class="hp-bar"><div id="bar-hp" class="hp-fill" style="width:76%"></div></div>
-        </div>
-        <div class="vital-box">
-          <div class="vital-label">Huyết áp (mmHg)</div>
-          <div id="vital-bp" class="vital-value vital-amber">86/56</div>
-        </div>
-        <div class="vital-box">
-          <div class="vital-label">Mạch</div>
-          <div id="vital-hr" class="vital-value vital-amber">115 l/p</div>
-        </div>
-        <div class="vital-box">
-          <div class="vital-label">SpO₂ / Nhiệt độ</div>
-          <div class="vital-value vital-cyan"><span id="vital-spo2">96%</span> · <span id="vital-temp">37.2°C</span></div>
-        </div>
-        <div class="vital-box">
-          <div class="vital-label">Uy tín trực</div>
-          <div id="vital-rep" class="vital-value vital-cyan">100</div>
-        </div>
+      <div class="speech-box">
+        <span id="speaker-tag" class="speaker-tag">ĐD. Lan</span>
+        <span id="speech-text" class="speech-text">...</span>
       </div>
     </section>
 
-    <div class="mid-grid">
-      <section class="panel">
-        <div class="section-title">
-          <span>Bảng manh mối</span>
-          <span id="clues-count">0 / 9 đã mở</span>
-        </div>
-        <div id="clues-grid" class="clues-grid"></div>
-        <div id="pending-bar" class="pending-bar hidden"></div>
-      </section>
+    <section class="drawer-panel">
+      <div class="drawer-tabs">
+        <button id="dtab-clues" class="dtab" type="button">Hồ sơ (0/13)</button>
+        <button id="dtab-reports" class="dtab" type="button">Phiếu CLS</button>
+        <button id="dtab-log" class="dtab" type="button">Nhật ký</button>
+      </div>
+      <div id="drawer-body" class="drawer-body hidden"></div>
+    </section>
 
-      <section class="panel">
-        <div class="section-title">
-          <span>Nhật ký trực đêm</span>
-        </div>
-        <div id="game-log" class="game-log"></div>
-      </section>
-    </div>
-
-    <section class="panel">
+    <section id="hand-panel" class="hand-panel">
       <div class="hand-header">
         <div class="ap-wrap">
-          <span>Năng lượng lượt:</span>
+          <span>Năng lượng:</span>
           <div id="ap-dots" class="ap-dots"></div>
           <span id="ap-text">3 AP</span>
         </div>
-        <div class="deck-stats">
-          <span id="deck-count">Rút: 0</span> · <span id="discard-count">Bỏ: 0</span>
-        </div>
+        <div id="subtab-bar" class="subtab-bar hidden"></div>
       </div>
       <div id="hand-container" class="hand-grid"></div>
     </section>
 
-    <div class="action-bar">
+    <div id="action-bar" class="action-bar">
       <div class="action-bar-inner">
-        <button id="btn-op" class="btn-op" type="button">🔪 Chuyển mổ cấp cứu</button>
-        <button id="btn-icu" class="btn-icu" type="button">🛏️ Bảo tồn (ICU)</button>
-        <button id="btn-end-turn" class="btn-turn" type="button">Kết thúc lượt →</button>
+        <div class="bar-group">
+          <button id="btn-go-or" class="btn-op" type="button">🔪 Chuyển mổ (Chặng 4)</button>
+          <button id="btn-go-icu" class="btn-icu" type="button">🛏️ Bảo tồn ICU (Chặng 4)</button>
+        </div>
+        <button id="btn-end-turn" class="btn-turn" type="button">Qua lượt (+10p) →</button>
       </div>
     </div>
   </main>
 
-  <!-- DISPOSITION MODAL -->
-  <div id="modal-confirm" class="modal-overlay hidden">
+  <!-- MEDICAL REPORT MODAL -->
+  <div id="modal-report" class="modal-overlay hidden">
     <div class="modal-card">
-      <h2 id="modal-title">Xác nhận quyết định</h2>
-      <p id="modal-desc"></p>
-      <div id="diagnosis-options" class="diagnosis-options"></div>
+      <h2 id="report-title">Phiếu kết quả</h2>
+      <div id="report-visual" class="report-visual"></div>
+      <p id="report-summary" class="report-summary"></p>
       <div class="modal-actions">
-        <button id="btn-modal-cancel" class="btn-ghost" type="button">Quay lại</button>
-        <button id="btn-modal-confirm" class="btn-primary" type="button" disabled>Chốt y lệnh</button>
+        <button id="btn-report-close" class="btn-primary" type="button">Đóng phiếu</button>
       </div>
     </div>
   </div>
@@ -176,8 +150,8 @@
         <ul id="debrief-pearls"></ul>
       </div>
 
-      <div class="section-title"><span>Diễn biến toàn bộ ca trực</span></div>
-      <div id="debrief-log" class="game-log"></div>
+      <div style="font-size:0.82rem;font-weight:700;color:#8ea5bf;text-transform:uppercase;margin-bottom:6px;">Diễn biến toàn bộ ca trực</div>
+      <div id="debrief-log" class="game-log" style="max-height:240px;overflow-y:auto;"></div>
 
       <div class="debrief-actions">
         <button id="btn-play-again" class="btn-primary" type="button">Nhận ca trực khác</button>
@@ -186,7 +160,7 @@
 
       <p class="disclaimer">
         Miễn trừ: Trò chơi phục vụ mục đích giải trí và ôn tập tư duy lâm sàng, không thay thế phác đồ
-        hay hướng dẫn điều trị cập nhật hiện hành. Hãy kiểm duyệt nội dung trong <code>data/cases.json</code> khi chia sẻ rộng rãi.
+        hay hướng dẫn điều trị cập nhật hiện hành.
       </p>
     </section>
   </main>
