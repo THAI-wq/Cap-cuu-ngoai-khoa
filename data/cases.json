@@ -2,585 +2,582 @@
   "diagnosisChoices": [
     { "id": "perforated_ulcer", "label": "Thủng ổ loét dạ dày – tá tràng" },
     { "id": "severe_pancreatitis", "label": "Viêm tụy cấp thể nặng" },
-    { "id": "mesenteric_ischemia", "label": "Thiếu máu mạc treo cấp" }
+    { "id": "mesenteric_ischemia", "label": "Thiếu máu mạc treo cấp" },
+    { "id": "appendicitis", "label": "Viêm ruột thừa cấp (sỏi phân)" },
+    { "id": "bowel_obstruction", "label": "Tắc ruột cơ học do dây dính (chưa nghẹt)" },
+    { "id": "cholecystitis", "label": "Viêm túi mật cấp do sỏi" },
+    { "id": "cholangitis", "label": "Viêm đường mật cấp do sỏi OMC" },
+    { "id": "ruptured_aaa", "label": "Phình động mạch chủ bụng vỡ" }
   ],
   "cases": [
     {
       "id": "case_01",
-      "codeLabel": "Ca trực #A",
+      "codeLabel": "Ca #A",
       "patientName": "Chú Năm",
+      "familyName": "Cô Hạnh",
       "patientAge": 54,
       "trueDiagnosisId": "perforated_ulcer",
       "trueDiagnosis": "Thủng ổ loét dạ dày – tá tràng",
       "correctDisposition": "emergency_surgery",
       "ecgPattern": "sinus_tach",
-      "initialState": {
-        "hp": 76,
-        "systolicBP": 86,
-        "diastolicBP": 56,
-        "heartRate": 115,
-        "spo2": 95,
-        "temp": "37.2°C",
-        "maxTurns": 8,
-        "presentingComplaint": "Nam, 54 tuổi. Đau thượng vị đột ngột dữ dội 3 giờ nay, vã mồ hôi, ôm bụng rên la."
-      },
+      "initialState": { "hp": 76, "systolicBP": 86, "diastolicBP": 56, "heartRate": 115, "spo2": 95, "temp": "37.2°C", "maxTurns": 8, "presentingComplaint": "Nam, 54 tuổi. Đau thượng vị đột ngột dữ dội 3 giờ nay, vã mồ hôi, ôm bụng rên la." },
       "stageIntros": {
-        "stage1": { "speaker": "nurse", "mood": "alert", "text": "Bác ơi ca mới! Nam 54 tuổi đau thượng vị dữ dội, HA có 86/56, SpO₂ 95%. Mình làm ABCDE trước nha!" },
+        "stage1": { "speaker": "nurse", "mood": "alert", "text": "Bác ơi ca mới! Nam 54 tuổi đau thượng vị dữ dội, HA 86/56, SpO₂ 95%. Mình làm ABCDE trước nha!" },
         "stage2": { "speaker": "patient", "mood": "pain", "text": "Á… đau như dao đâm trên rốn bác sĩ ơi… em không dám thở mạnh luôn…" },
-        "stage3": { "speaker": "nurse", "mood": "normal", "text": "Bác chọn chỉ định CLS và hồi sức song song nhé. Đẩy đi CT nhớ coi huyết áp với monitor!" },
-        "stage4": { "speaker": "senior", "mood": "strict", "text": "Alo BS. Hùng nghe! Ca này cậu tính đẩy lên phòng mổ hay chuyển ICU? Để tôi soát bảng kiểm!" }
+        "stage3": { "speaker": "nurse", "mood": "normal", "text": "Bác chỉ định CLS và hồi sức song song nhé. Đi CT nhớ coi HA ≥ 90 với monitor!" },
+        "stage4": { "speaker": "senior", "mood": "strict", "text": "BS. Hùng nghe! Ca này đẩy mổ hay ICU? Để tôi soát bảng kiểm!" }
       },
       "turnIntents": [
         { "label": "Đau lan khắp bụng (-6 SH, -4 HA)", "hpDelta": -6, "bpDelta": -4, "hrDelta": 3 },
-        { "label": "Viêm phúc mạc hóa học lan (-8 SH, -5 HA)", "hpDelta": -8, "bpDelta": -5, "hrDelta": 3 },
-        { "label": "Nhiễm khuẩn ổ bụng tiến triển (-9 SH, -5 HA)", "hpDelta": -9, "bpDelta": -5, "hrDelta": 4 },
+        { "label": "Viêm phúc mạc hóa học (-8 SH, -5 HA)", "hpDelta": -8, "bpDelta": -5, "hrDelta": 3 },
+        { "label": "Nhiễm khuẩn ổ bụng (-9 SH, -5 HA)", "hpDelta": -9, "bpDelta": -5, "hrDelta": 4 },
         { "label": "Giảm tưới máu mô (-11 SH, -6 HA)", "hpDelta": -11, "bpDelta": -6, "hrDelta": 4 },
         { "label": "Sốc nhiễm khuẩn sớm (-12 SH, -6 HA)", "hpDelta": -12, "bpDelta": -6, "hrDelta": 5 },
-        { "label": "Toan máu & suy tạng đe dọa (-14 SH, -7 HA)", "hpDelta": -14, "bpDelta": -7, "hrDelta": 5 },
+        { "label": "Suy tạng đe dọa (-14 SH, -7 HA)", "hpDelta": -14, "bpDelta": -7, "hrDelta": 5 },
         { "label": "Nguy kịch sát giờ vàng (-16 SH, -8 HA)", "hpDelta": -16, "bpDelta": -8, "hrDelta": 6 },
-        { "label": "Lượt cuối! Sốc không hồi phục đe dọa", "hpDelta": -18, "bpDelta": -9, "hrDelta": 6 }
+        { "label": "Lượt cuối! Sốc không hồi phục", "hpDelta": -18, "bpDelta": -9, "hrDelta": 6 }
       ],
       "clueReveals": {
         "head_history": "Đau thượng vị âm ỉ nhiều tháng. Chiều nay đau đột ngột sau ăn, nằm im không dám nhúc nhích.",
-        "family_secret": "Cô Hạnh thở dài: 'Ổng đau khớp gối, 1 tuần nay tự mua thuốc giảm đau NSAID uống ngày 2 cử không hỏi ai…'",
-        "heart_pulse": "Tim nhanh đều 115 l/p (nhịp xoang nhanh), mạch quay nhanh nhẹ đều, chi hơi lạnh.",
-        "epigastrium": "Ấn nhẹ thượng vị đau chói, cơ thành bụng gồng cứng ngay tức thì!",
+        "family_secret": "'Ổng đau khớp gối, 1 tuần nay tự mua thuốc giảm đau NSAID uống ngày 2 cử không hỏi ai…'",
+        "heart_pulse": "Nhịp xoang nhanh đều 115 l/p, không loạn nhịp, mạch quay nhanh nhẹ.",
+        "epigastrium": "Ấn nhẹ thượng vị đau chói, cơ thành bụng gồng cứng tức thì!",
         "abdomen_general": "Bụng co cứng như gỗ toàn ổ bụng, gõ mất vùng đục trước gan!",
-        "back_flank": "Không đau điểm sườn lưng rõ, đau lan đều khắp bụng nhiều hơn xuyên lưng.",
-        "ng_tube": "Ra 250 mL dịch dạ dày đục vàng xanh, lẫn cặn thức ăn cũ, không máu tươi.",
-        "pocus": "Dịch tự do lượng vừa khoang Morison & quanh gan, có xảo ảnh đường sáng nghi khí tự do.",
-        "lactate_abg": "pH 7.33 | HCO₃⁻ 20 mmol/L | Lactate 3.1 mmol/L (tăng nhẹ–vừa).",
-        "lipase_labs": "BC 15.8 G/L | Hct 43% | Lipase 98 U/L (tăng nhẹ < 3x BT) | Amylase 140 U/L.",
-        "coag_type": "Nhóm máu O Rh(+) | INR 1.05 | aPTT 29.4s | Tiểu cầu 240 G/L — đạt chuẩn mổ.",
-        "xray_upright": "Thấy liềm hơi rõ dưới cơ hoành phải — kinh điển thủng tạng rỗng!",
-        "cta_abdomen": "Khí tự do ổ bụng lượng nhiều, mất liên tục thành trước hành tá tràng D1."
+        "back_flank": "Không đau điểm sườn lưng rõ, đau lan đều khắp bụng.",
+        "ng_tube": "Ra 250 mL dịch dạ dày đục vàng xanh lẫn cặn thức ăn, không máu tươi.",
+        "pocus": "Dịch tự do lượng vừa quanh gan/Morison, có xảo ảnh nghi khí tự do.",
+        "lactate_abg": "pH 7.33 | HCO₃⁻ 20 | Lactate 3.1 mmol/L.",
+        "lipase_labs": "BC 15.8 G/L | Hct 43% | Lipase 98 U/L (< 3x BT) | Amylase 140 U/L.",
+        "coag_type": "O Rh(+) | INR 1.05 | aPTT 29.4s | TC 240 G/L.",
+        "xray_upright": "Liềm hơi rõ dưới cơ hoành phải — thủng tạng rỗng!",
+        "cta_abdomen": "Khí tự do ổ bụng nhiều, mất liên tục thành trước hành tá tràng D1."
       },
       "reportData": {
-        "heart_pulse": {
-          "title": "Dải ECG 12 chuyển đạo — Nhịp nhanh xoang",
-          "visual": "ecg_sinus",
-          "summary": "Tần số ~115 l/p, sóng P đi trước mỗi QRS, khoảng R-R đều. Không thấy rung nhĩ hay ST chênh lên."
-        },
-        "pocus": {
-          "title": "Siêu âm tại giường (POCUS) — Cửa sổ Morison",
-          "visual": "pocus_free_fluid",
-          "summary": "Lớp dịch tự do hồi âm kém quanh gan/Morison kèm xảo ảnh sáng nghi khí tự do; túi mật vách mỏng không sỏi."
-        },
-        "xray_upright": {
-          "title": "X-quang ngực thẳng đứng (hoặc nằm nghiêng trái)",
-          "visual": "xray_free_air",
-          "summary": "Dải sáng mảnh hình liềm nằm ngay dưới vòm hoành phải — khí tự do trong ổ phúc mạc."
-        },
-        "cta_abdomen": {
-          "title": "CTA bụng có cản quang (thì động mạch)",
-          "visual": "ct_perforation",
-          "summary": "Khí tự do ổ bụng lượng nhiều quanh gan và mặt trước dạ dày, mất liên tục thành trước D1; nhánh SMA thông thoáng."
-        },
-        "lactate_abg": {
-          "title": "Phiếu Khí máu động mạch & Lactate",
-          "visual": "lab_table",
-          "rows": [
-            { "name": "pH máu", "val": "7.33", "ref": "7.35 – 7.45", "flag": "L" },
-            { "name": "HCO₃⁻", "val": "20 mmol/L", "ref": "22 – 26", "flag": "L" },
-            { "name": "Lactate", "val": "3.1 mmol/L", "ref": "0.5 – 2.0", "flag": "H" },
-            { "name": "PaO₂ (oxy mũi)", "val": "92 mmHg", "ref": "80 – 100", "flag": "" }
-          ]
-        },
-        "lipase_labs": {
-          "title": "Phiếu Hóa sinh & Công thức máu",
-          "visual": "lab_table",
-          "rows": [
-            { "name": "Bạch cầu (WBC)", "val": "15.8 G/L", "ref": "4.0 – 10.0", "flag": "H" },
-            { "name": "Hematocrit (Hct)", "val": "43%", "ref": "40 – 50%", "flag": "" },
-            { "name": "Lipase", "val": "98 U/L", "ref": "< 60 U/L", "flag": "H" },
-            { "name": "Amylase", "val": "140 U/L", "ref": "28 – 100", "flag": "H" }
-          ]
-        },
-        "coag_type": {
-          "title": "Phiếu Đông máu & Định nhóm máu",
-          "visual": "lab_table",
-          "rows": [
-            { "name": "Nhóm máu ABO/Rh", "val": "O (+)", "ref": "Dự trù sẵn", "flag": "" },
-            { "name": "INR", "val": "1.05", "ref": "0.8 – 1.2", "flag": "" },
-            { "name": "aPTT", "val": "29.4 s", "ref": "25 – 35 s", "flag": "" },
-            { "name": "Tiểu cầu", "val": "240 G/L", "ref": "150 – 450", "flag": "" }
-          ]
-        }
+        "heart_pulse": { "title": "ECG 12 chuyển đạo — Nhịp nhanh xoang", "visual": "ecg_sinus", "summary": "Tần số ~115 l/p, có sóng P đi trước mỗi QRS, R-R đều." },
+        "pocus": { "title": "Siêu âm POCUS — Khoang Morison", "visual": "pocus_free_fluid", "summary": "Dịch tự do quanh gan kèm bóng sáng nghi khí tự do; túi mật bình thường." },
+        "xray_upright": { "title": "X-quang ngực – bụng đứng", "visual": "xray_free_air", "summary": "Liềm hơi rõ dưới vòm hoành phải — khí tự do trong ổ phúc mạc." },
+        "cta_abdomen": { "title": "CTA bụng có cản quang", "visual": "ct_perforation", "summary": "Khí tự do lượng nhiều quanh gan, mất liên tục thành trước D1; SMA thông thoáng." },
+        "lactate_abg": { "title": "Khí máu động mạch & Lactate", "visual": "lab_table", "rows": [{ "name": "pH", "val": "7.33", "ref": "7.35–7.45", "flag": "L" }, { "name": "HCO₃⁻", "val": "20", "ref": "22–26", "flag": "L" }, { "name": "Lactate", "val": "3.1 mmol/L", "ref": "0.5–2.0", "flag": "H" }] },
+        "lipase_labs": { "title": "Hóa sinh & Công thức máu", "visual": "lab_table", "rows": [{ "name": "WBC", "val": "15.8 G/L", "ref": "4–10", "flag": "H" }, { "name": "Hct", "val": "43%", "ref": "40–50%", "flag": "" }, { "name": "Lipase", "val": "98 U/L", "ref": "< 60", "flag": "H" }, { "name": "Amylase", "val": "140 U/L", "ref": "28–100", "flag": "H" }] },
+        "coag_type": { "title": "Đông máu & Nhóm máu", "visual": "lab_table", "rows": [{ "name": "ABO/Rh", "val": "O (+)", "ref": "Dự trù", "flag": "" }, { "name": "INR", "val": "1.05", "ref": "0.8–1.2", "flag": "" }, { "name": "aPTT", "val": "29.4 s", "ref": "25–35 s", "flag": "" }, { "name": "Tiểu cầu", "val": "240 G/L", "ref": "150–450", "flag": "" }] }
       },
       "tagReactions": {
-        "oxy_monitor": {
-          "hpDelta": 5, "spo2Delta": 3, "scoreBonus": 5,
-          "speaker": "nurse", "mood": "happy",
-          "log": "Đã gắn monitor liên tục và cho thở oxy kính mũi (SpO₂ lên 98%)."
-        },
-        "ng_tube": {
-          "hpDelta": 4, "scoreBonus": 5,
-          "speaker": "nurse", "mood": "normal",
-          "log": "Đặt sonde dạ dày ra dịch vàng đục, giúp giảm áp ổ bụng bước đầu."
-        },
-        "resuscitation_fluid": {
-          "hpDelta": 10, "bpDelta": 16, "hrDelta": -6, "scoreBonus": 7,
-          "speaker": "nurse", "mood": "happy",
-          "log": "2 kim truyền lớn chảy Ringer Lactate tốt — huyết áp đang nhích lên!"
-        },
-        "analgesia_iv": {
-          "hpDelta": 7, "hrDelta": -8, "scoreBonus": 7,
-          "speaker": "patient", "mood": "calm",
-          "log": "Dễ thở hơn hẳn bác sĩ ơi… cảm ơn bác… (giảm đau chuẩn không che lấp dấu hiệu bụng)."
-        },
-        "broad_antibiotics_ppi": {
-          "hpDelta": 8, "scoreBonus": 12,
-          "speaker": "senior", "mood": "happy",
-          "log": "Tốt lắm! Kháng sinh phổ rộng và PPI tĩnh mạch sớm kiểm soát viêm phúc mạc."
-        },
-        "endoscopy": {
-          "hpDelta": -34, "bpDelta": -14, "hrDelta": 14, "scoreBonus": -24, "type": "danger",
-          "speaker": "nurse", "mood": "alert",
-          "log": "BÁO ĐỘNG ĐỎ! Bơm hơi nội soi trên nền thủng tạng rỗng làm xé rộng lỗ thủng, khí tràn bụng!"
-        },
-        "vasopressor_early": {
-          "bpDelta": 18, "hrDelta": 6, "scoreBonus": -10,
-          "delayedHp": -12, "delayedBp": -18,
-          "delayedLog": "Tác dụng ngược: vận mạch liều cao khi chưa bù đủ dịch làm nặng thêm thiếu tưới máu mô!",
-          "speaker": "nurse", "mood": "alert",
-          "log": "Huyết áp tăng giả tạo (+18) nhưng bệnh nhân vẫn đang thiếu dịch nặng!"
-        }
+        "oxy_monitor": { "hpDelta": 5, "spo2Delta": 3, "scoreBonus": 5, "speaker": "nurse", "mood": "happy", "log": "Đã gắn monitor liên tục và thở oxy (SpO₂ lên 98%)." },
+        "ng_tube": { "hpDelta": 4, "scoreBonus": 5, "speaker": "nurse", "mood": "normal", "log": "Đặt sonde dạ dày giúp giảm áp ổ bụng bước đầu." },
+        "resuscitation_fluid": { "hpDelta": 10, "bpDelta": 16, "hrDelta": -6, "scoreBonus": 7, "speaker": "nurse", "mood": "happy", "log": "Bù dịch Ringer Lactate cải thiện huyết động tốt." },
+        "analgesia_iv": { "hpDelta": 7, "hrDelta": -8, "scoreBonus": 7, "speaker": "patient", "mood": "calm", "log": "Đỡ đau rõ rệt, hợp tác khám tốt hơn." },
+        "broad_antibiotics_ppi": { "hpDelta": 8, "scoreBonus": 12, "speaker": "senior", "mood": "happy", "log": "Tốt! KS phổ rộng và PPI TM sớm kiểm soát viêm phúc mạc." },
+        "endoscopy": { "hpDelta": -34, "bpDelta": -14, "hrDelta": 14, "scoreBonus": -24, "type": "danger", "speaker": "nurse", "mood": "alert", "log": "BÁO ĐỘNG ĐỎ! Bơm hơi nội soi trên nền thủng tạng rỗng làm rách rộng lỗ thủng!" },
+        "vasopressor_early": { "bpDelta": 18, "hrDelta": 6, "scoreBonus": -10, "delayedHp": -12, "delayedBp": -18, "delayedLog": "Dùng vận mạch khi chưa bù đủ dịch làm nặng thêm thiếu tưới máu mô!", "speaker": "nurse", "mood": "alert", "log": "HA tăng giả tạo nhưng bệnh nhân vẫn thiếu dịch!" }
       },
       "familyConsent": {
-        "OR": {
-          "question": "Cô Hạnh run tay cầm bút: 'Bác sĩ ơi, ổng đau vậy phải mổ liền hả? Có nguy hiểm lắm không?'",
-          "options": [
-            { "label": "Giải thích rõ tình trạng thủng/viêm phúc mạc, nguy cơ mổ vs không mổ, trấn an ê-kíp sẵn sàng.", "score": 8, "rep": 6, "min": 2, "reply": "Dạ hiểu rồi bác sĩ, nhờ ê-kíp ráng cứu ổng… tôi ký ngay đây ạ!", "mood": "relieved" },
-            { "label": "Nói qua loa: 'Cứ ký lẹ đi cô, bình thường thôi không sao đâu.'", "score": -6, "rep": -10, "min": 4, "reply": "Ủa sao bác sĩ nói kỳ vậy… tôi vẫn run quá, lỡ có chuyện gì thì sao…", "mood": "worried" },
-            { "label": "Gắt lên: 'Cô không ký thì bệnh nhân chết ráng chịu!'", "score": -14, "rep": -18, "min": 7, "reply": "Sao bác sĩ nói chuyện nặng lời vậy! (Cô Hạnh khóc òa, mất 7 phút mới ký lại).", "mood": "angry" }
-          ]
-        },
-        "ICU": {
-          "question": "Cô Hạnh hoang mang: 'Ủa không mổ mà chỉ truyền nước hả bác sĩ? Ổng đau muốn xỉu luôn rồi…'",
-          "options": [
-            { "label": "Giải thích lộ trình hồi sức bảo tồn, theo dõi sát từng giờ và dấu hiệu cần đổi sang mổ.", "score": 4, "rep": 4, "min": 2, "reply": "Dạ vậy nhờ bác sĩ theo sát giùm ổng nha.", "mood": "worried" },
-            { "label": "Ấp úng bảo 'Thử coi sáng mai sao rồi tính.'", "score": -6, "rep": -8, "min": 5, "reply": "Chờ tới sáng mai lỡ ổng nặng hơn sao bác sĩ?", "mood": "worried" },
-            { "label": "Trấn áp câu hỏi để chốt nhanh hồ sơ.", "score": -12, "rep": -14, "min": 6, "reply": "Cô Hạnh tỏ ra không tin tưởng nhưng vẫn miễn cưỡng ký.", "mood": "angry" }
-          ]
-        }
+        "OR": { "question": "'Bác sĩ ơi, ổng đau vậy phải mổ liền hả? Có nguy hiểm lắm không?'", "options": [{ "label": "Giải thích rõ thủng/viêm phúc mạc, lợi ích vs nguy cơ mổ và trấn an ê-kíp.", "score": 8, "rep": 6, "min": 2, "reply": "Dạ hiểu rồi bác sĩ, nhờ ê-kíp ráng cứu ổng… tôi ký ngay!", "mood": "relieved" }, { "label": "Nói qua loa: 'Cứ ký lẹ đi cô.'", "score": -6, "rep": -10, "min": 4, "reply": "Người nhà lo lắng nhưng vẫn miễn cưỡng ký.", "mood": "worried" }, { "label": "Gắt: 'Không ký có chuyện gì ráng chịu!'", "score": -14, "rep": -18, "min": 7, "reply": "Cô Hạnh khóc òa, mất 7 phút trấn an lại.", "mood": "angry" }] },
+        "ICU": { "question": "'Ủa không mổ mà chỉ truyền nước hả bác sĩ?'", "options": [{ "label": "Giải thích theo dõi sát và tiêu chí đổi sang mổ.", "score": 4, "rep": 4, "min": 2, "reply": "Dạ nhờ bác sĩ theo sát ổng nha.", "mood": "worried" }, { "label": "Bảo chờ tới sáng mai tính.", "score": -6, "rep": -8, "min": 5, "reply": "Người nhà rất bất an.", "mood": "worried" }, { "label": "Thúc ký nhanh không giải thích.", "score": -12, "rep": -14, "min": 6, "reply": "Cô Hạnh mất niềm tin nhưng vẫn ký.", "mood": "angry" }] }
       },
       "stage5": {
-        "orScenario": {
-          "findingTitle": "Trong phòng mổ: Lỗ thủng mặt trước hành tá tràng D1 (~1,5 cm)",
-          "findingDesc": "Khi rạch phúc mạc nghe tiếng hơi xì nhẹ, ổ bụng có dịch mật – thức ăn đục bẩn. Xác định lỗ thủng bờ gọn mặt trước D1, không nghi ác tính.",
-          "visual": "or_perforation",
-          "mismatch": false,
-          "options": [
-            { "id": "graham", "name": "Khâu lỗ thủng + Đắp mạc nối lớn (Graham) + Rửa sạch & dẫn lưu", "desc": "Xử trí nhanh, an toàn, đúng chuẩn mổ cấp cứu trên bệnh nhân đang hồi sức.", "scoreDelta": 18, "type": "win", "reaction": "BS. Hùng gật đầu: 'Mối khâu chắc, rửa sạch khoang dưới gan rồi đóng bụng. Sáng giao ban đẹp!'" },
-            { "id": "gastrectomy", "name": "Cắt đoạn dạ dày cấp cứu luôn", "desc": "Kéo dài thời gian mổ không cần thiết khi lỗ thủng nhỏ và bệnh nhân mới tụt áp.", "scoreDelta": -12, "type": "warn", "reaction": "BS. Hùng cau mày: 'Ca này huyết động chưa khỏe mà cậu cắt dạ dày làm gì, may là bệnh nhân qua cơn!'" },
-            { "id": "lavage_only", "name": "Chỉ rửa bụng, không khâu lỗ thủng", "desc": "Để mặc dịch tiêu hóa tiếp tục trào ra ổ phúc mạc.", "scoreDelta": -28, "type": "lose", "reaction": "BS. Hùng nổi giận: 'Cậu định để dịch mật trào nữa hay sao? Thất bại kiểm soát nguồn nhiễm!'" }
-          ]
-        },
-        "icuScenario": {
-          "findingTitle": "Diễn tiến tại ICU: Viêm phúc mạc toàn thể tiến triển nhanh!",
-          "findingDesc": "Sau 2 giờ điều trị bảo tồn, bụng bệnh nhân cứng hơn, sốt cao, mạch vọt 140 l/p, huyết áp tụt sâu không đáp ứng dịch.",
-          "visual": "icu_deteriorate",
-          "mismatch": true,
-          "options": [
-            { "id": "rescue_or", "name": "Báo động đỏ gọi BS. Hùng mở bụng cứu nguy ngay", "desc": "Nhận ra sai lầm sớm để còn vớt vát giờ vàng muộn.", "scoreDelta": -5, "type": "warn", "reaction": "BS. Hùng chạy vội tới: 'Trễ 2 tiếng rồi, vô mổ gấp chứ bỏ bảo tồn là đi luôn ca này!'" },
-            { "id": "keep_icu", "name": "Tiếp tục theo dõi bảo tồn + tăng vận mạch", "desc": "Tiếp tục bỏ sót ổ thủng tạng rỗng đang rò dịch.", "scoreDelta": -25, "type": "lose", "reaction": "Bệnh nhân rơi vào sốc nhiễm khuẩn kháng trị — sai lầm nghiêm trọng trong giao ban sáng." }
-          ]
-        }
+        "orScenario": { "findingTitle": "Trong phòng mổ: Lỗ thủng mặt trước D1 (~1,5 cm)", "findingDesc": "Ổ bụng nhiều dịch mật – thức ăn đục bẩn, bờ lỗ thủng gọn không nghi ác tính.", "visual": "or_perforation", "mismatch": false, "options": [{ "id": "graham", "name": "Khâu lỗ thủng + Đắp mạc nối lớn (Graham) + Rửa sạch dẫn lưu", "desc": "Nhanh, an toàn, chuẩn cấp cứu.", "scoreDelta": 18, "type": "win", "reaction": "BS. Hùng gật đầu: 'Mối khâu chắc, rửa sạch rồi đóng bụng!'" }, { "id": "gastrectomy", "name": "Cắt đoạn dạ dày cấp cứu", "desc": "Kéo dài thời gian không cần thiết.", "scoreDelta": -12, "type": "warn", "reaction": "BS. Hùng cau mày: 'Huyết động chưa khỏe mà cắt dạ dày làm gì!'" }, { "id": "lavage_only", "name": "Chỉ rửa bụng, không khâu lỗ thủng", "desc": "Để dịch tiêu hóa tiếp tục rò.", "scoreDelta": -28, "type": "lose", "reaction": "Thất bại kiểm soát nguồn nhiễm!" }] },
+        "icuScenario": { "findingTitle": "ICU: Viêm phúc mạc tiến triển nặng!", "findingDesc": "Sau 2 giờ bụng cứng hơn, sốt cao, mạch 140 l/p, sốc nặng.", "visual": "icu_deteriorate", "mismatch": true, "options": [{ "id": "rescue_or", "name": "Báo động đỏ gọi mổ cấp cứu muộn", "desc": "Cố vớt vát giờ vàng trễ.", "scoreDelta": -5, "type": "warn", "reaction": "BS. Hùng: 'Trễ 2 tiếng rồi nhưng phải mổ gấp thôi!'" }, { "id": "keep_icu", "name": "Tiếp tục bảo tồn + tăng vận mạch", "desc": "Bỏ sót lỗ thủng đang rò.", "scoreDelta": -25, "type": "lose", "reaction": "Sốc nhiễm khuẩn kháng trị!" }] }
       },
-      "dispositionFeedback": {
-        "emergency_surgery": "Hồi sức ngắn song song và chuyển mổ cấp cứu khâu lỗ thủng + rửa ổ bụng là quyết định cứu mạng!",
-        "conservative_icu": "SAI LẦM CHÍ MẠNG! Bỏ sót chỉ định mổ cấp cứu trên ca thủng tạng rỗng gây viêm phúc mạc toàn thể."
-      },
-      "debriefPearls": [
-        "Bụng co cứng như gỗ + mất vùng đục trước gan + liềm hơi dưới hoành (hoặc khí tự do CT) = chỉ định mổ cấp cứu sau hồi sức tích cực ngắn.",
-        "Lipase có thể tăng nhẹ (< 3 lần BT) khi thủng tạng rỗng — đừng nhầm sang viêm tụy cấp.",
-        "Tuyệt đối chống chỉ định nội soi dạ dày cấp cứu khi còn nghi ngờ thủng tạng rỗng."
-      ]
+      "dispositionFeedback": { "emergency_surgery": "Chuẩn! Hồi sức ngắn và mổ cấp cứu khâu lỗ thủng cứu mạng bệnh nhân.", "conservative_icu": "SAI LẦM! Bỏ sót mổ cấp cứu trên ca thủng tạng rỗng viêm phúc mạc toàn thể." },
+      "debriefPearls": ["Bụng co cứng gỗ + mất vùng đục trước gan + liềm hơi dưới hoành = mổ cấp cứu sau hồi sức ngắn.", "Lipase có thể tăng nhẹ (< 3 lần BT) khi thủng tạng rỗng.", "Chống chỉ định tuyệt đối nội soi dạ dày cấp cứu khi còn nghi thủng."]
     },
     {
       "id": "case_02",
-      "codeLabel": "Ca trực #B",
+      "codeLabel": "Ca #B",
       "patientName": "Anh Minh",
+      "familyName": "Chị Thảo",
       "patientAge": 52,
       "trueDiagnosisId": "severe_pancreatitis",
       "trueDiagnosis": "Viêm tụy cấp thể nặng",
       "correctDisposition": "conservative_icu",
       "ecgPattern": "sinus_tach",
-      "initialState": {
-        "hp": 76,
-        "systolicBP": 86,
-        "diastolicBP": 56,
-        "heartRate": 116,
-        "spo2": 94,
-        "temp": "37.6°C",
-        "maxTurns": 8,
-        "presentingComplaint": "Nam, 52 tuổi. Đau thượng vị dữ dội 4 giờ nay, vã mồ hôi, nôn khan liên tục."
-      },
+      "initialState": { "hp": 76, "systolicBP": 86, "diastolicBP": 56, "heartRate": 116, "spo2": 94, "temp": "37.6°C", "maxTurns": 8, "presentingComplaint": "Nam, 52 tuổi. Đau thượng vị dữ dội 4 giờ nay, vã mồ hôi, nôn khan liên tục." },
       "stageIntros": {
-        "stage1": { "speaker": "nurse", "mood": "alert", "text": "Ca mới bác ơi! Nam 52 tuổi đau thượng vị quằn quại, nôn khan, HA 86/56, SpO₂ 94%. Xử lý ABCDE liền nha!" },
-        "stage2": { "speaker": "patient", "mood": "pain", "text": "Ôi trời ơi… đau trên rốn xuyên thẳng ra sau lưng… nôn quá bác sĩ ơi…" },
-        "stage3": { "speaker": "nurse", "mood": "normal", "text": "Nhớ kiểm tra kỹ men tụy với X-quang nha bác, đừng để bị đánh lừa bụng giả ngoại khoa!" },
-        "stage4": { "speaker": "senior", "mood": "strict", "text": "BS. Hùng đây! Nhìn kỹ bảng bilan rồi hẵng quyết định mổ hay chuyển ICU nhé!" }
+        "stage1": { "speaker": "nurse", "mood": "alert", "text": "Ca mới! Nam 52 tuổi đau thượng vị quằn quại, nôn khan, HA 86/56, SpO₂ 94%. Xử lý ABCDE liền nha!" },
+        "stage2": { "speaker": "patient", "mood": "pain", "text": "Ôi… đau trên rốn xuyên thẳng ra sau lưng… nôn quá bác sĩ ơi…" },
+        "stage3": { "speaker": "nurse", "mood": "normal", "text": "Nhớ kiểm tra kỹ men tụy với X-quang nha bác, coi chừng bụng giả ngoại khoa!" },
+        "stage4": { "speaker": "senior", "mood": "strict", "text": "BS. Hùng đây! Soi kỹ bilan rồi hẵng quyết mổ hay ICU nhé!" }
       },
       "turnIntents": [
         { "label": "Thoát dịch khoang thứ ba (-6 SH, -5 HA)", "hpDelta": -6, "bpDelta": -5, "hrDelta": 3 },
-        { "label": "Cô đặc máu & giảm tưới máu (-8 SH, -5 HA)", "hpDelta": -8, "bpDelta": -5, "hrDelta": 3 },
-        { "label": "Phản ứng viêm toàn thân SIRS (-9 SH, -6 HA)", "hpDelta": -9, "bpDelta": -6, "hrDelta": 4 },
+        { "label": "Cô đặc máu (-8 SH, -5 HA)", "hpDelta": -8, "bpDelta": -5, "hrDelta": 3 },
+        { "label": "Phản ứng SIRS (-9 SH, -6 HA)", "hpDelta": -9, "bpDelta": -6, "hrDelta": 4 },
         { "label": "Nguy cơ tổn thương thận cấp (-11 SH, -6 HA)", "hpDelta": -11, "bpDelta": -6, "hrDelta": 4 },
         { "label": "Giảm oxy máu tiến triển (-12 SH, -6 HA)", "hpDelta": -12, "bpDelta": -6, "hrDelta": 5 },
         { "label": "Suy đa tạng đe dọa (-14 SH, -7 HA)", "hpDelta": -14, "bpDelta": -7, "hrDelta": 5 },
         { "label": "Nguy kịch sát giờ vàng (-16 SH, -8 HA)", "hpDelta": -16, "bpDelta": -8, "hrDelta": 6 },
-        { "label": "Lượt cuối! Sốc nặng cần chốt ICU ngay", "hpDelta": -18, "bpDelta": -9, "hrDelta": 6 }
+        { "label": "Lượt cuối! Sốc nặng cần chốt ICU", "hpDelta": -18, "bpDelta": -9, "hrDelta": 6 }
       ],
       "clueReveals": {
-        "head_history": "Đau thượng vị dữ dội tăng dần, nôn xong vẫn không đỡ đau, nằm gập người thấy dễ chịu hơn chút.",
-        "family_secret": "Chị Lan/người nhà ngập ngừng: 'Mấy nay tiệc cuối tuần ổng nhậu nhiều lắm, trước đó hay đầy bụng sau ăn dầu mỡ…'",
-        "heart_pulse": "Nhịp tim nhanh xoang đều 116 l/p, không loạn nhịp tim, mạch quay nhanh.",
-        "epigastrium": "Ấn đau rõ vùng thượng vị, đề kháng nhẹ khu trú nhưng KHÔNG co cứng như gỗ.",
-        "abdomen_general": "Bụng chướng hơi vừa nhưng ấn mềm ở vùng hạ vị; vẫn CÒN vùng đục trước gan!",
-        "back_flank": "Đau xuyên thẳng ra sau lưng rất điển hình! Ấn vùng hông lưng âm ỉ.",
-        "ng_tube": "Ra 200 mL dịch trong lẫn dịch mật vàng xanh, đỡ buồn nôn nhẹ.",
-        "pocus": "Túi mật có vài sỏi nhỏ vách mỏng, ít dịch quanh tụy; KHÔNG có khí tự do.",
-        "lactate_abg": "pH 7.34 | HCO₃⁻ 21 mmol/L | Lactate 2.8 mmol/L | PaO₂ giảm nhẹ.",
-        "lipase_labs": "Lipase 1.420 U/L (TĂNG > 23x BT!) | Amylase 860 U/L | Hct 48% | BC 16.4 G/L.",
-        "coag_type": "Nhóm máu B Rh(+) | INR 1.08 | aPTT 30.1s | Tiểu cầu 225 G/L.",
-        "xray_upright": "KHÔNG có liềm hơi dưới hoành; vài quai ruột non chướng hơi khu trú (quai ruột canh gác).",
-        "cta_abdomen": "Tụy phù nề lớn, thâm nhiễm mỡ quanh tụy, có ổ giảm tưới máu nhẹ; KHÔNG khí tự do, mạch SMA thông thoáng."
+        "head_history": "Đau thượng vị tăng dần, nôn xong vẫn không đỡ, gập người đỡ hơn chút.",
+        "family_secret": "'Cuối tuần ổng nhậu nhiều lắm, trước đó hay đầy bụng sau ăn dầu mỡ…'",
+        "heart_pulse": "Nhịp xoang nhanh đều 116 l/p, không loạn nhịp.",
+        "epigastrium": "Ấn đau rõ thượng vị, đề kháng nhẹ khu trú nhưng KHÔNG co cứng gỗ.",
+        "abdomen_general": "Bụng chướng vừa nhưng ấn mềm hạ vị; vẫn CÒN vùng đục trước gan!",
+        "back_flank": "Đau xuyên thẳng ra sau lưng rất điển hình!",
+        "ng_tube": "Ra 200 mL dịch trong lẫn mật xanh, đỡ buồn nôn nhẹ.",
+        "pocus": "Túi mật có vài sỏi nhỏ vách mỏng, ít dịch quanh tụy; KHÔNG khí tự do.",
+        "lactate_abg": "pH 7.34 | HCO₃⁻ 21 | Lactate 2.8 mmol/L | PaO₂ giảm nhẹ.",
+        "lipase_labs": "Lipase 1.420 U/L (> 23x BT!) | Amylase 860 U/L | Hct 48% | BC 16.4 G/L.",
+        "coag_type": "B Rh(+) | INR 1.08 | aPTT 30.1s | TC 225 G/L.",
+        "xray_upright": "KHÔNG liềm hơi dưới hoành; vài quai ruột canh gác.",
+        "cta_abdomen": "Tụy phù nề lớn, thâm nhiễm mỡ quanh tụy; KHÔNG khí tự do, SMA thông thoáng."
       },
       "reportData": {
-        "heart_pulse": {
-          "title": "Dải ECG 12 chuyển đạo — Nhịp nhanh xoang",
-          "visual": "ecg_sinus",
-          "summary": "Tần số ~116 l/p, nhịp xoang đều. Không rung nhĩ, không ST chênh."
-        },
-        "pocus": {
-          "title": "Siêu âm tại giường (POCUS) — Túi mật & Quanh tụy",
-          "visual": "pocus_gallstones",
-          "summary": "Thấy 2 nốt sỏi tăng âm kèm bóng lưng trong túi mật vách mỏng; tụy khó khảo sát hết do hơi ruột, KHÔNG khí tự do."
-        },
-        "xray_upright": {
-          "title": "X-quang ngực thẳng đứng",
-          "visual": "xray_sentinel",
-          "summary": "Không thấy liềm hơi dưới hai vòm hoành. Quai ruột non cạnh thượng vị giãn hơi nhẹ khu trú (quai ruột canh gác)."
-        },
-        "cta_abdomen": {
-          "title": "CTA bụng có cản quang (thì động mạch)",
-          "visual": "ct_pancreatitis",
-          "summary": "Tụy phù nề lan tỏa, thâm nhiễm mỡ quanh tụy, ít dịch khoang hậu cung mạc nối; mạch SMA sáng đều, không khí tự do."
-        },
-        "lactate_abg": {
-          "title": "Phiếu Khí máu động mạch & Lactate",
-          "visual": "lab_table",
-          "rows": [
-            { "name": "pH máu", "val": "7.34", "ref": "7.35 – 7.45", "flag": "L" },
-            { "name": "HCO₃⁻", "val": "21 mmol/L", "ref": "22 – 26", "flag": "L" },
-            { "name": "Lactate", "val": "2.8 mmol/L", "ref": "0.5 – 2.0", "flag": "H" },
-            { "name": "PaO₂", "val": "78 mmHg", "ref": "80 – 100", "flag": "L" }
-          ]
-        },
-        "lipase_labs": {
-          "title": "Phiếu Hóa sinh & Công thức máu",
-          "visual": "lab_table",
-          "rows": [
-            { "name": "Lipase", "val": "1.420 U/L", "ref": "< 60 U/L", "flag": "H" },
-            { "name": "Amylase", "val": "860 U/L", "ref": "28 – 100", "flag": "H" },
-            { "name": "Hematocrit (Hct)", "val": "48%", "ref": "40 – 50%", "flag": "H" },
-            { "name": "Bạch cầu (WBC)", "val": "16.4 G/L", "ref": "4.0 – 10.0", "flag": "H" }
-          ]
-        },
-        "coag_type": {
-          "title": "Phiếu Đông máu & Định nhóm máu",
-          "visual": "lab_table",
-          "rows": [
-            { "name": "Nhóm máu ABO/Rh", "val": "B (+)", "ref": "Dự trù sẵn", "flag": "" },
-            { "name": "INR", "val": "1.08", "ref": "0.8 – 1.2", "flag": "" },
-            { "name": "aPTT", "val": "30.1 s", "ref": "25 – 35 s", "flag": "" },
-            { "name": "Tiểu cầu", "val": "225 G/L", "ref": "150 – 450", "flag": "" }
-          ]
-        }
+        "heart_pulse": { "title": "ECG 12 chuyển đạo — Nhịp nhanh xoang", "visual": "ecg_sinus", "summary": "Tần số ~116 l/p, nhịp xoang đều." },
+        "pocus": { "title": "Siêu âm POCUS — Túi mật & Quanh tụy", "visual": "pocus_gallstones", "summary": "Vài sỏi nhỏ túi mật vách mỏng; tụy phù nề khó khảo sát do hơi, KHÔNG khí tự do." },
+        "xray_upright": { "title": "X-quang ngực – bụng đứng", "visual": "xray_sentinel", "summary": "Không liềm hơi dưới hoành; quai ruột non canh gác." },
+        "cta_abdomen": { "title": "CTA bụng có cản quang", "visual": "ct_pancreatitis", "summary": "Tụy phù nề, thâm nhiễm mỡ quanh tụy; SMA sáng đều, không khí tự do." },
+        "lactate_abg": { "title": "Khí máu động mạch & Lactate", "visual": "lab_table", "rows": [{ "name": "pH", "val": "7.34", "ref": "7.35–7.45", "flag": "L" }, { "name": "Lactate", "val": "2.8 mmol/L", "ref": "0.5–2.0", "flag": "H" }, { "name": "PaO₂", "val": "78 mmHg", "ref": "80–100", "flag": "L" }] },
+        "lipase_labs": { "title": "Hóa sinh & Công thức máu", "visual": "lab_table", "rows": [{ "name": "Lipase", "val": "1.420 U/L", "ref": "< 60", "flag": "H" }, { "name": "Amylase", "val": "860 U/L", "ref": "28–100", "flag": "H" }, { "name": "Hct", "val": "48%", "ref": "40–50%", "flag": "H" }, { "name": "WBC", "val": "16.4 G/L", "ref": "4–10", "flag": "H" }] },
+        "coag_type": { "title": "Đông máu & Nhóm máu", "visual": "lab_table", "rows": [{ "name": "ABO/Rh", "val": "B (+)", "ref": "Dự trù", "flag": "" }, { "name": "INR", "val": "1.08", "ref": "0.8–1.2", "flag": "" }, { "name": "aPTT", "val": "30.1 s", "ref": "25–35 s", "flag": "" }, { "name": "Tiểu cầu", "val": "225 G/L", "ref": "150–450", "flag": "" }] }
       },
       "tagReactions": {
-        "oxy_monitor": {
-          "hpDelta": 5, "spo2Delta": 4, "scoreBonus": 5,
-          "speaker": "nurse", "mood": "happy",
-          "log": "Đã gắn monitor và cho thở oxy kính mũi — SpO₂ cải thiện lên 98%."
-        },
-        "ng_tube": {
-          "hpDelta": 4, "scoreBonus": 4,
-          "speaker": "nurse", "mood": "normal",
-          "log": "Giảm áp dạ dày giúp bệnh nhân đỡ nôn (không bắt buộc nếu không nôn nhiều)."
-        },
-        "resuscitation_fluid": {
-          "hpDelta": 12, "bpDelta": 16, "hrDelta": -8, "scoreBonus": 10,
-          "speaker": "nurse", "mood": "happy",
-          "log": "Chuẩn bài! Ringer Lactate có mục tiêu là trụ cột trong viêm tụy cấp sớm."
-        },
-        "analgesia_iv": {
-          "hpDelta": 8, "hrDelta": -10, "scoreBonus": 8,
-          "speaker": "patient", "mood": "calm",
-          "log": "Đỡ đau rõ rệt bác sĩ ơi… thở dễ hơn nhiều rồi…"
-        },
-        "broad_antibiotics_ppi": {
-          "hpDelta": 0, "scoreBonus": -8, "type": "warn",
-          "speaker": "senior", "mood": "strict",
-          "log": "Ê khoan: chưa thấy nhiễm trùng đường mật hay hoại tử tụy nhiễm khuẩn, đừng lạm dụng kháng sinh dự phòng!"
-        },
-        "endoscopy": {
-          "hpDelta": -12, "bpDelta": -8, "scoreBonus": -12, "type": "danger",
-          "speaker": "nurse", "mood": "alert",
-          "log": "Nội soi dạ dày cấp cứu không giúp chẩn đoán viêm tụy cấp mà làm tăng rủi ro sặc!"
-        },
-        "vasopressor_early": {
-          "bpDelta": 18, "hrDelta": 6, "scoreBonus": -10,
-          "delayedHp": -14, "delayedBp": -18,
-          "delayedLog": "Dùng vận mạch khi chưa bù dịch khoang thứ ba làm giảm tưới máu tụy và thận!",
-          "speaker": "nurse", "mood": "alert",
-          "log": "HA đẹp giả tạo (+18) nhưng vi tuần hoàn tụy đang xấu đi!"
-        }
+        "oxy_monitor": { "hpDelta": 5, "spo2Delta": 4, "scoreBonus": 5, "speaker": "nurse", "mood": "happy", "log": "Đã gắn monitor và thở oxy (SpO₂ lên 98%)." },
+        "ng_tube": { "hpDelta": 4, "scoreBonus": 4, "speaker": "nurse", "mood": "normal", "log": "Giảm áp giúp đỡ nôn (không cần thường quy nếu không nôn nhiều)." },
+        "resuscitation_fluid": { "hpDelta": 12, "bpDelta": 16, "hrDelta": -8, "scoreBonus": 10, "speaker": "nurse", "mood": "happy", "log": "Chuẩn bài! Ringer Lactate có mục tiêu là trụ cột trong viêm tụy cấp sớm." },
+        "analgesia_iv": { "hpDelta": 8, "hrDelta": -10, "scoreBonus": 8, "speaker": "patient", "mood": "calm", "log": "Đỡ đau rõ rệt, thở dễ hơn nhiều." },
+        "broad_antibiotics_ppi": { "hpDelta": 0, "scoreBonus": -8, "type": "warn", "speaker": "senior", "mood": "strict", "log": "Chưa có nhiễm khuẩn tụy/đường mật — đừng lạm dụng kháng sinh dự phòng!" },
+        "endoscopy": { "hpDelta": -12, "bpDelta": -8, "scoreBonus": -12, "type": "danger", "speaker": "nurse", "mood": "alert", "log": "Nội soi không giúp chẩn đoán viêm tụy cấp mà tăng nguy cơ sặc!" },
+        "vasopressor_early": { "bpDelta": 18, "hrDelta": 6, "scoreBonus": -10, "delayedHp": -14, "delayedBp": -18, "delayedLog": "Vận mạch sớm làm giảm tưới máu tụy và thận!", "speaker": "nurse", "mood": "alert", "log": "HA đẹp giả tạo nhưng vi tuần hoàn tụy xấu đi!" }
       },
       "familyConsent": {
-        "ICU": {
-          "question": "Người nhà lo lắng: 'Đau ghê vậy mà không mổ hả bác sĩ? Truyền dịch ở phòng hồi sức có hết không?'",
-          "options": [
-            { "label": "Giải thích rõ viêm tụy cấp điều trị nội khoa tích cực là cứu mạng nhất, mổ sớm rất nguy hiểm.", "score": 8, "rep": 6, "min": 2, "reply": "Ồ may quá nghe bác sĩ giải thích rõ ràng, tôi ký chuyển ICU ngay ạ!", "mood": "relieved" },
-            { "label": "Nói ngắn gọn: 'Quy định bệnh viện vậy đó, cô ký đi.'", "score": -5, "rep": -8, "min": 4, "reply": "Người nhà nhăn mặt khó chịu nhưng vẫn ký.", "mood": "worried" },
-            { "label": "Hứa chắc 100%: 'Ngày mai khỏi hẳn xuất viện!'", "score": -10, "rep": -12, "min": 4, "reply": "Viêm tụy cấp nặng không nên hứa chắc quá mức — dễ mất uy tín khi diễn tiến nặng.", "mood": "worried" }
-          ]
-        },
-        "OR": {
-          "question": "Người nhà hốt hoảng: 'Trời ơi bác sĩ mới nói xét nghiệm tụy tăng cao mà sao lại mổ bụng?'",
-          "options": [
-            { "label": "Giải thích muốn mở bụng thăm dò vì lo biến chứng khác.", "score": -6, "rep": -8, "min": 3, "reply": "Người nhà hoang mang tột độ trước khi miễn cưỡng ký.", "mood": "worried" },
-            { "label": "Khăng khăng đẩy lẹ vào phòng mổ không giải thích thêm.", "score": -14, "rep": -16, "min": 5, "reply": "Không khí căng thẳng tột độ trước cửa phòng mổ!", "mood": "angry" },
-            { "label": "Trấn an qua loa rồi giục ký.", "score": -10, "rep": -12, "min": 4, "reply": "Người nhà lo sợ ký giấy.", "mood": "worried" }
-          ]
-        }
+        "ICU": { "question": "'Đau ghê vậy mà không mổ hả bác sĩ? Nằm hồi sức có hết không?'", "options": [{ "label": "Giải thích viêm tụy cấp điều trị nội khoa tích cực là an toàn nhất, mổ sớm rất nguy hiểm.", "score": 8, "rep": 6, "min": 2, "reply": "Ồ may quá nghe bác sĩ giải thích rõ, tôi ký chuyển ICU ngay!", "mood": "relieved" }, { "label": "'Quy định vậy đó, chị ký đi.'", "score": -5, "rep": -8, "min": 4, "reply": "Người nhà nhăn mặt nhưng vẫn ký.", "mood": "worried" }, { "label": "'Chắc chắn mai khỏi xuất viện!'", "score": -10, "rep": -12, "min": 4, "reply": "Không nên hứa chắc quá mức ở viêm tụy cấp nặng.", "mood": "worried" }] },
+        "OR": { "question": "'Sao men tụy tăng cao mà lại mổ bụng?'", "options": [{ "label": "Giải thích muốn mở bụng thăm dò.", "score": -6, "rep": -8, "min": 3, "reply": "Người nhà hoang mang tột độ.", "mood": "worried" }, { "label": "Giục ký lẹ không giải thích.", "score": -14, "rep": -16, "min": 5, "reply": "Căng thẳng trước cửa phòng mổ!", "mood": "angry" }, { "label": "Trấn an qua loa.", "score": -10, "rep": -12, "min": 4, "reply": "Người nhà lo sợ ký giấy.", "mood": "worried" }] }
       },
       "stage5": {
-        "icuScenario": {
-          "findingTitle": "Tại khoa Hồi sức tích cực (ICU): Bàn giao thành công!",
-          "findingDesc": "Huyết động cải thiện dần, còn đau nhẹ nhưng thở êm. Hãy chọn gói phác đồ ICU 24 giờ đầu cho bệnh nhân.",
-          "visual": "icu_stable",
-          "mismatch": false,
-          "options": [
-            { "id": "rl_goal", "name": "Ringer Lactate có mục tiêu + Giảm đau + Theo dõi suy tạng + Không KS dự phòng", "desc": "Phác đồ hiện đại (dinh dưỡng sớm đường ruột khi dung nạp).", "scoreDelta": 18, "type": "win", "reaction": "BS. ICU vỗ vai: 'Quá chuẩn! Giữ cân bằng dịch chặt, đánh giá lại Hct/BUN/nước tiểu là ca này đẹp!'" },
-            { "id": "massive_ns", "name": "Truyền ồ ạt NaCl 0,9% + Kháng sinh phổ rộng dự phòng", "desc": "Tăng nguy cơ quá tải dịch, toan tăng clo và kháng thuốc.", "scoreDelta": -12, "type": "warn", "reaction": "BS. ICU nhắc: 'Chú ý nghe phổi nha, truyền quá tay NaCl 0,9% với kháng sinh dự phòng dễ làm ca nặng thêm!'" },
-            { "id": "observe_npo", "name": "Nhịn ăn kéo dài + nhỏ giọt cầm chừng chờ sáng mai", "desc": "Bỏ lỡ cơ hội bù dịch có mục tiêu sớm.", "scoreDelta": -20, "type": "lose", "reaction": "BS. ICU lắc đầu: 'Cô đặc máu tăng thêm rồi, suy thận cấp tới nơi!'" }
-          ]
-        },
-        "orScenario": {
-          "findingTitle": "TRONG PHÒNG MỔ: Bẫy bụng giả ngoại khoa!",
-          "findingDesc": "Vừa mở ổ bụng: KHÔNG có khí tự do, KHÔNG thủng dạ dày! Tụy phù nề lớn chảy dịch hồng, vài nốt hoại tử mỡ. BS. Hùng nhìn bạn trừng mắt!",
-          "visual": "or_pancreatitis",
-          "mismatch": true,
-          "options": [
-            { "id": "abort_close", "name": "Dừng ngay, KHÔNG đụng tụy — đóng bụng & chuyển ICU tích cực", "desc": "Kiểm soát thiệt hại tối thiểu trên ca mổ nhầm.", "scoreDelta": -4, "type": "warn", "reaction": "BS. Hùng thở dài: 'May cậu còn biết dừng lại kịp… đóng bụng chuyển ICU ngay, sáng mai pha trà cho cả tua!'" },
-            { "id": "early_necro", "name": "Rạch bao tụy nạo mô hoại tử ngay lập tức", "desc": "Gây chảy máu ồ ạt, nhiễm khuẩn và suy đa tạng!", "scoreDelta": -28, "type": "lose", "reaction": "BS. Hùng hét lên: 'TUYỆT ĐỐI KHÔNG nạo tụy hoại tử pha sớm! Tai biến nặng rồi!'" },
-            { "id": "chole_now", "name": "Tiện tay cắt túi mật luôn dù bệnh nhân đang sốc", "desc": "Tăng sang chấn không cần thiết trên viêm tụy nặng pha cấp.", "scoreDelta": -18, "type": "lose", "reaction": "BS. Hùng lắc đầu: 'Đang sốc nặng mà cắt túi mật lúc này làm gì? Chờ ổn định mới tính!'" }
-          ]
-        }
+        "icuScenario": { "findingTitle": "Tại ICU: Bàn giao thành công!", "findingDesc": "Huyết động cải thiện dần. Chọn gói phác đồ 24 giờ đầu.", "visual": "icu_stable", "mismatch": false, "options": [{ "id": "rl_goal", "name": "Ringer Lactate có mục tiêu + Giảm đau + Theo dõi suy tạng + Không KS dự phòng", "desc": "Phác đồ hiện đại (dinh dưỡng sớm đường ruột khi dung nạp).", "scoreDelta": 18, "type": "win", "reaction": "BS. ICU: 'Quá chuẩn! Giữ cân bằng dịch chặt là đẹp!'" }, { "id": "massive_ns", "name": "Truyền ồ ạt NaCl 0,9% + KS dự phòng", "desc": "Nguy cơ quá tải dịch và kháng thuốc.", "scoreDelta": -12, "type": "warn", "reaction": "BS. ICU nhắc: 'Chú ý quá tải dịch nha!'" }, { "id": "observe_npo", "name": "Nhỏ giọt cầm chừng chờ sáng mai", "desc": "Bỏ lỡ bù dịch có mục tiêu sớm.", "scoreDelta": -20, "type": "lose", "reaction": "Cô đặc máu tăng, suy thận cấp!" }] },
+        "orScenario": { "findingTitle": "TRONG PHÒNG MỔ: Bẫy bụng giả ngoại khoa!", "findingDesc": "KHÔNG khí tự do, KHÔNG thủng! Tụy phù nề lớn có nốt hoại tử mỡ.", "visual": "or_pancreatitis", "mismatch": true, "options": [{ "id": "abort_close", "name": "Dừng ngay, KHÔNG đụng tụy — đóng bụng chuyển ICU", "desc": "Hạn chế thiệt hại.", "scoreDelta": -4, "type": "warn", "reaction": "BS. Hùng: 'May còn biết dừng kịp… sáng pha trà cho tua!'" }, { "id": "early_necro", "name": "Rạch bao tụy nạo mô hoại tử ngay", "desc": "Chảy máu ồ ạt, nhiễm khuẩn nặng!", "scoreDelta": -28, "type": "lose", "reaction": "TUYỆT ĐỐI KHÔNG nạo tụy hoại tử pha sớm!" }, { "id": "chole_now", "name": "Cắt túi mật ngay lúc đang sốc", "desc": "Tăng sang chấn không cần thiết.", "scoreDelta": -18, "type": "lose", "reaction": "Chờ ổn định rồi hãy tính!" }] }
       },
-      "dispositionFeedback": {
-        "conservative_icu": "Chính xác! Viêm tụy cấp thể nặng điều trị bảo tồn tại ICU với Ringer Lactate có mục tiêu, giảm đau, theo dõi suy tạng — tránh mở bụng cấp cứu!",
-        "emergency_surgery": "BẪY BỤNG GIẢ NGOẠI KHOA! Đẩy nhầm viêm tụy cấp lên bàn mổ làm tăng mạnh tỷ lệ suy đa tạng và tử vong."
-      },
-      "debriefPearls": [
-        "Chẩn đoán viêm tụy cấp khi có ≥ 2/3 tiêu chuẩn: đau điển hình lan lưng, Lipase/Amylase ≥ 3 lần BT, hoặc hình ảnh học phù hợp.",
-        "Ưu tiên bù dịch Ringer Lactate có mục tiêu (theo dõi Hct/BUN/nước tiểu & quá tải dịch), tránh truyền ồ ạt NaCl 0,9%.",
-        "Không dùng kháng sinh dự phòng thường quy và tránh mổ/nạo hoại tử tụy sớm khi chưa có nhiễm khuẩn."
-      ]
+      "dispositionFeedback": { "conservative_icu": "Chính xác! Viêm tụy cấp thể nặng điều trị bảo tồn tại ICU với Ringer Lactate có mục tiêu, tránh mở bụng cấp cứu.", "emergency_surgery": "BẪY BỤNG GIẢ NGOẠI KHOA! Mở bụng nhầm làm tăng tỷ lệ suy đa tạng và tử vong." },
+      "debriefPearls": ["Đủ ≥ 2/3 tiêu chuẩn: đau điển hình lan lưng, Lipase/Amylase ≥ 3 lần BT, hình ảnh phù hợp.", "Ưu tiên Ringer Lactate có mục tiêu, theo dõi sát quá tải dịch.", "Không dùng KS dự phòng thường quy và tránh mổ/nạo tụy sớm."]
     },
     {
       "id": "case_03",
-      "codeLabel": "Ca trực #C",
+      "codeLabel": "Ca #C",
       "patientName": "Ông Tư",
+      "familyName": "Anh Nam",
       "patientAge": 56,
       "trueDiagnosisId": "mesenteric_ischemia",
       "trueDiagnosis": "Thiếu máu mạc treo cấp",
       "correctDisposition": "emergency_surgery",
       "ecgPattern": "afib",
-      "initialState": {
-        "hp": 74,
-        "systolicBP": 86,
-        "diastolicBP": 58,
-        "heartRate": 118,
-        "spo2": 96,
-        "temp": "37.0°C",
-        "maxTurns": 8,
-        "presentingComplaint": "Nam, 56 tuổi. Đau thượng vị đột ngột dữ dội 3 giờ nay, vã mồ hôi, vật vã bứt rứt."
-      },
+      "initialState": { "hp": 74, "systolicBP": 86, "diastolicBP": 58, "heartRate": 118, "spo2": 96, "temp": "37.0°C", "maxTurns": 8, "presentingComplaint": "Nam, 56 tuổi. Đau thượng vị đột ngột dữ dội 3 giờ nay, vã mồ hôi, vật vã bứt rứt." },
       "stageIntros": {
-        "stage1": { "speaker": "nurse", "mood": "alert", "text": "Bác ơi ca này lạ lắm! Ông Tư 56 tuổi đau quằn quại vật vã, HA 86/58 mà nhìn bụng không gồng mấy!" },
-        "stage2": { "speaker": "patient", "mood": "pain", "text": "Đau… đau dữ lắm bác sĩ ơi… đau không ngồi yên được… hồi nãy còn đi lỏng một lần nữa…" },
-        "stage3": { "speaker": "nurse", "mood": "normal", "text": "Đừng chủ quan thấy bụng mềm nha bác — thử coi khí máu Lactate với CTA bụng coi chừng kẹt mạch!" },
-        "stage4": { "speaker": "senior", "mood": "strict", "text": "BS. Hùng nghe! Ca này cậu nghi tắc mạch mạc treo hay loét dạ dày? Cho tôi xem đủ bilan nha!" }
+        "stage1": { "speaker": "nurse", "mood": "alert", "text": "Ca này lạ lắm! Ông Tư 56 tuổi đau vật vã, HA 86/58 mà bụng nhìn không gồng mấy!" },
+        "stage2": { "speaker": "patient", "mood": "pain", "text": "Đau… đau dữ lắm bác sĩ ơi… hồi nãy còn đi lỏng một lần nữa…" },
+        "stage3": { "speaker": "nurse", "mood": "normal", "text": "Đừng chủ quan thấy bụng mềm — kiểm tra khí máu Lactate với CTA bụng nha bác!" },
+        "stage4": { "speaker": "senior", "mood": "strict", "text": "BS. Hùng nghe! Ca này nghi tắc mạch mạc treo hay gì? Cho xem đủ bilan!" }
       },
       "turnIntents": [
         { "label": "Thiếu máu ruột non tiến triển (-7 SH, -4 HA)", "hpDelta": -7, "bpDelta": -4, "hrDelta": 4 },
-        { "label": "Toan chuyển hóa tăng nhanh (-9 SH, -5 HA)", "hpDelta": -9, "bpDelta": -5, "hrDelta": 4 },
+        { "label": "Toan chuyển hóa tăng (-9 SH, -5 HA)", "hpDelta": -9, "bpDelta": -5, "hrDelta": 4 },
         { "label": "Tổn thương niêm mạc ruột (-10 SH, -5 HA)", "hpDelta": -10, "bpDelta": -5, "hrDelta": 5 },
-        { "label": "Vi khuẩn xuyên thành ruột (-12 SH, -6 HA)", "hpDelta": -12, "bpDelta": -6, "hrDelta": 5 },
-        { "label": "Nguy cơ hoại tử ruột lan rộng (-13 SH, -6 HA)", "hpDelta": -13, "bpDelta": -6, "hrDelta": 6 },
+        { "label": "Vi khuẩn xuyên thành (-12 SH, -6 HA)", "hpDelta": -12, "bpDelta": -6, "hrDelta": 5 },
+        { "label": "Hoại tử ruột lan rộng (-13 SH, -6 HA)", "hpDelta": -13, "bpDelta": -6, "hrDelta": 6 },
         { "label": "Toan nặng, suy đa tạng (-15 SH, -7 HA)", "hpDelta": -15, "bpDelta": -7, "hrDelta": 6 },
-        { "label": "Giờ vàng cuối! Chậm thêm là cắt sạch ruột non", "hpDelta": -17, "bpDelta": -8, "hrDelta": 6 },
-        { "label": "Lượt cuối! Sốc hoại tử ruột đe dọa", "hpDelta": -19, "bpDelta": -9, "hrDelta": 6 }
+        { "label": "Giờ vàng cuối! Chậm là cắt sạch ruột non", "hpDelta": -17, "bpDelta": -8, "hrDelta": 6 },
+        { "label": "Lượt cuối! Sốc hoại tử ruột", "hpDelta": -19, "bpDelta": -9, "hrDelta": 6 }
       ],
       "clueReveals": {
-        "head_history": "Đau đột ngột như bị bóp nghẹt quanh thượng vị – rốn, vật vã; có đi tiêu lỏng 1 lần ngay sau cơn đau.",
-        "family_secret": "Người nhà chợt nhớ: 'Ổng bị rung nhĩ/bệnh tim, 1 tuần trước tự bỏ thuốc chống đông vì sợ đau dạ dày…'",
-        "heart_pulse": "Tim LOẠN NHỊP HOÀN TOÀN 118–132 l/p, mạch quay không đều — RUNG NHĨ!",
-        "epigastrium": "Đau DỮ DỘI không tương xứng với khám: ấn thượng vị chỉ tức nhẹ, bụng KHÔNG gồng cứng!",
-        "abdomen_general": "Bụng còn mềm, chưa phản ứng thành bụng, còn vùng đục trước gan — rất dễ đánh lừa!",
-        "back_flank": "Không đau xuyên lưng điển hình, không điểm sườn lưng.",
-        "ng_tube": "Ra ít dịch dạ dày vàng lẫn vài vệt máu cũ.",
-        "pocus": "Không sỏi túi mật, không khí tự do; vài quai ruột non giãn nhẹ chứa dịch, giảm nhu động.",
-        "lactate_abg": "pH 7.26 | HCO₃⁻ 16 mmol/L | Lactate 6.4 mmol/L — TOAN CHUYỂN HÓA NẶNG!",
-        "lipase_labs": "BC 19.2 G/L (tăng cao) | Lipase 82 U/L | Amylase 135 U/L | Hct 45%.",
-        "coag_type": "Nhóm máu A Rh(+) | INR 1.18 (dưới ngưỡng điều trị do ngưng thuốc) | aPTT 32.0s | TC 210 G/L.",
-        "xray_upright": "Không liềm hơi dưới hoành; vài quai ruột non chướng nhẹ không đặc hiệu.",
-        "cta_abdomen": "Huyết khối tắc đoạn gần động mạch mạc treo tràng trên (SMA), quai ruột non ngấm thuốc kém!"
+        "head_history": "Đau như bóp nghẹt thượng vị – rốn, vật vã; tiêu lỏng 1 lần ngay sau đau.",
+        "family_secret": "'Ổng bị rung nhĩ, 1 tuần trước tự bỏ thuốc chống đông vì sợ đau dạ dày…'",
+        "heart_pulse": "Tim LOẠN NHỊP HOÀN TOÀN 118–132 l/p — RUNG NHĨ!",
+        "epigastrium": "Đau DỮ DỘI không tương xứng khám: bụng KHÔNG gồng cứng!",
+        "abdomen_general": "Bụng còn mềm, chưa phản ứng thành bụng, còn vùng đục trước gan!",
+        "back_flank": "Không đau xuyên lưng điển hình.",
+        "ng_tube": "Ít dịch dạ dày vàng lẫn vài vệt máu cũ.",
+        "pocus": "Quai ruột non giãn nhẹ ứ dịch, giảm nhu động; không sỏi, không khí tự do.",
+        "lactate_abg": "pH 7.26 | HCO₃⁻ 16 | Lactate 6.4 mmol/L — TOAN CHUYỂN HÓA NẶNG!",
+        "lipase_labs": "BC 19.2 G/L | Lipase 82 U/L | Amylase 135 U/L | Hct 45%.",
+        "coag_type": "A Rh(+) | INR 1.18 (dưới ngưỡng RN do bỏ thuốc) | aPTT 32.0s | TC 210 G/L.",
+        "xray_upright": "Không liềm hơi dưới hoành; vài quai ruột hơi nhẹ không đặc hiệu.",
+        "cta_abdomen": "Huyết khối tắc đoạn gần SMA, quai ruột non ngấm thuốc kém!"
       },
       "reportData": {
-        "heart_pulse": {
-          "title": "Dải ECG 12 chuyển đạo — RUNG NHĨ đáp ứng thất nhanh",
-          "visual": "ecg_afib",
-          "summary": "KHÔNG có sóng P rõ, đường đẳng điện lăn tăn, khoảng R-R hoàn toàn không đều (~118–132 l/p) — yếu tố nguy cơ thuyên tắc hàng đầu!"
-        },
-        "pocus": {
-          "title": "Siêu âm tại giường (POCUS) — Quai ruột giữa",
-          "visual": "pocus_bowel",
-          "summary": "Quai ruột non giãn nhẹ ứ dịch, giảm nhu động; ít dịch len giữa các quai ruột; túi mật bình thường, không khí tự do."
-        },
-        "xray_upright": {
-          "title": "X-quang ngực thẳng đứng",
-          "visual": "xray_nonspecific",
-          "summary": "Không thấy liềm hơi dưới hoành. Vài mức hơi nhẹ không đặc hiệu — KHÔNG loại trừ được thiếu máu ruột!"
-        },
-        "cta_abdomen": {
-          "title": "CTA bụng có cản quang (thì động mạch)",
-          "visual": "ct_thrombus",
-          "summary": "Khuyết thuốc đậm trong lòng đoạn gần động mạch mạc treo tràng trên (SMA); thành các quai hỗng–hồi tràng ngấm thuốc kém!"
-        },
-        "lactate_abg": {
-          "title": "Phiếu Khí máu động mạch & Lactate",
-          "visual": "lab_table",
-          "rows": [
-            { "name": "pH máu", "val": "7.26", "ref": "7.35 – 7.45", "flag": "L" },
-            { "name": "HCO₃⁻", "val": "16 mmol/L", "ref": "22 – 26", "flag": "L" },
-            { "name": "Lactate", "val": "6.4 mmol/L", "ref": "0.5 – 2.0", "flag": "H" },
-            { "name": "PaO₂", "val": "95 mmHg", "ref": "80 – 100", "flag": "" }
-          ]
-        },
-        "lipase_labs": {
-          "title": "Phiếu Hóa sinh & Công thức máu",
-          "visual": "lab_table",
-          "rows": [
-            { "name": "Bạch cầu (WBC)", "val": "19.2 G/L", "ref": "4.0 – 10.0", "flag": "H" },
-            { "name": "Hematocrit (Hct)", "val": "45%", "ref": "40 – 50%", "flag": "" },
-            { "name": "Lipase", "val": "82 U/L", "ref": "< 60 U/L", "flag": "H" },
-            { "name": "Amylase", "val": "135 U/L", "ref": "28 – 100", "flag": "H" }
-          ]
-        },
-        "coag_type": {
-          "title": "Phiếu Đông máu & Định nhóm máu",
-          "visual": "lab_table",
-          "rows": [
-            { "name": "Nhóm máu ABO/Rh", "val": "A (+)", "ref": "Dự trù sẵn", "flag": "" },
-            { "name": "INR", "val": "1.18", "ref": "Mục tiêu RN: 2–3", "flag": "L" },
-            { "name": "aPTT", "val": "32.0 s", "ref": "25 – 35 s", "flag": "" },
-            { "name": "Tiểu cầu", "val": "210 G/L", "ref": "150 – 450", "flag": "" }
-          ]
-        }
+        "heart_pulse": { "title": "ECG 12 chuyển đạo — RUNG NHĨ nhanh", "visual": "ecg_afib", "summary": "Mất sóng P, R-R hoàn toàn không đều (~118–132 l/p) — nguy cơ thuyên tắc cao!" },
+        "pocus": { "title": "Siêu âm POCUS — Quai ruột giữa", "visual": "pocus_bowel", "summary": "Quai ruột non giãn nhẹ giảm nhu động, ít dịch giữa quai ruột." },
+        "xray_upright": { "title": "X-quang ngực – bụng đứng", "visual": "xray_nonspecific", "summary": "Không liềm hơi; X-quang bình thường KHÔNG loại trừ thiếu máu ruột!" },
+        "cta_abdomen": { "title": "CTA bụng có cản quang", "visual": "ct_thrombus", "summary": "Khuyết thuốc đậm trong lòng đoạn gần động mạch mạc treo tràng trên (SMA)." },
+        "lactate_abg": { "title": "Khí máu động mạch & Lactate", "visual": "lab_table", "rows": [{ "name": "pH", "val": "7.26", "ref": "7.35–7.45", "flag": "L" }, { "name": "HCO₃⁻", "val": "16", "ref": "22–26", "flag": "L" }, { "name": "Lactate", "val": "6.4 mmol/L", "ref": "0.5–2.0", "flag": "H" }] },
+        "lipase_labs": { "title": "Hóa sinh & Công thức máu", "visual": "lab_table", "rows": [{ "name": "WBC", "val": "19.2 G/L", "ref": "4–10", "flag": "H" }, { "name": "Lipase", "val": "82 U/L", "ref": "< 60", "flag": "H" }, { "name": "Hct", "val": "45%", "ref": "40–50%", "flag": "" }] },
+        "coag_type": { "title": "Đông máu & Nhóm máu", "visual": "lab_table", "rows": [{ "name": "ABO/Rh", "val": "A (+)", "ref": "Dự trù", "flag": "" }, { "name": "INR", "val": "1.18", "ref": "RN: 2–3", "flag": "L" }, { "name": "aPTT", "val": "32.0 s", "ref": "25–35 s", "flag": "" }, { "name": "Tiểu cầu", "val": "210 G/L", "ref": "150–450", "flag": "" }] }
       },
       "tagReactions": {
-        "oxy_monitor": {
-          "hpDelta": 5, "spo2Delta": 2, "scoreBonus": 5,
-          "speaker": "nurse", "mood": "alert",
-          "log": "Đã gắn monitor — Ơ bác ơi! Sóng ECG trên monitor nhảy loạn xạ không đều, nghi RUNG NHĨ!"
-        },
-        "ng_tube": {
-          "hpDelta": 3, "scoreBonus": 4,
-          "speaker": "nurse", "mood": "normal",
-          "log": "Sonde dạ dày ra ít dịch vàng lẫn vài vệt máu cũ."
-        },
-        "resuscitation_fluid": {
-          "hpDelta": 10, "bpDelta": 16, "hrDelta": -6, "scoreBonus": 8,
-          "speaker": "nurse", "mood": "happy",
-          "log": "Bù dịch giúp HA lên ổn định hơn để kịp chụp CTA và hội chẩn tái thông mạch."
-        },
-        "analgesia_iv": {
-          "hpDelta": 6, "hrDelta": -6, "scoreBonus": 7,
-          "speaker": "patient", "mood": "calm",
-          "log": "Đỡ vật vã chút rồi bác sĩ ơi… nhưng vẫn còn đau sâu trong bụng…"
-        },
-        "broad_antibiotics_ppi": {
-          "hpDelta": 8, "scoreBonus": 12,
-          "speaker": "senior", "mood": "happy",
-          "log": "Rất đúng bài! Kháng sinh phổ rộng sớm giúp hạn chế vi khuẩn xuyên thành ruột thiếu máu."
-        },
-        "endoscopy": {
-          "hpDelta": -18, "bpDelta": -10, "scoreBonus": -15, "type": "danger",
-          "speaker": "nurse", "mood": "alert",
-          "log": "Đốt giờ vàng! Nội soi dạ dày không thấy gì mà ruột non đang tím dần!"
-        },
-        "vasopressor_early": {
-          "bpDelta": 18, "hrDelta": 8, "scoreBonus": -14,
-          "delayedHp": -20, "delayedBp": -20,
-          "delayedLog": "THẢM HỌA! Co mạch tạng do vận mạch liều cao khi chưa đủ dịch đẩy nhanh hoại tử ruột non!",
-          "speaker": "nurse", "mood": "alert",
-          "log": "HA tăng giả tạo (+18) nhưng mạch mạc treo đang co thắt dữ dội!"
-        }
+        "oxy_monitor": { "hpDelta": 5, "spo2Delta": 2, "scoreBonus": 5, "speaker": "nurse", "mood": "alert", "log": "Gắn monitor — Sóng ECG nhảy loạn xạ không đều, nghi RUNG NHĨ!" },
+        "ng_tube": { "hpDelta": 3, "scoreBonus": 4, "speaker": "nurse", "mood": "normal", "log": "Sonde ra ít dịch vàng lẫn vệt máu cũ." },
+        "resuscitation_fluid": { "hpDelta": 10, "bpDelta": 16, "hrDelta": -6, "scoreBonus": 8, "speaker": "nurse", "mood": "happy", "log": "Bù dịch giúp HA ổn hơn để chụp CTA và tái thông mạch." },
+        "analgesia_iv": { "hpDelta": 6, "hrDelta": -6, "scoreBonus": 7, "speaker": "patient", "mood": "calm", "log": "Đỡ vật vã chút nhưng vẫn đau sâu trong bụng." },
+        "broad_antibiotics_ppi": { "hpDelta": 8, "scoreBonus": 12, "speaker": "senior", "mood": "happy", "log": "KS phổ rộng sớm hạn chế vi khuẩn xuyên thành ruột thiếu máu." },
+        "endoscopy": { "hpDelta": -18, "bpDelta": -10, "scoreBonus": -15, "type": "danger", "speaker": "nurse", "mood": "alert", "log": "Đốt giờ vàng! Nội soi không thấy tổn thương tắc mạch!" },
+        "vasopressor_early": { "bpDelta": 18, "hrDelta": 8, "scoreBonus": -14, "delayedHp": -20, "delayedBp": -20, "delayedLog": "Co mạch tạng do vận mạch sớm đẩy nhanh hoại tử ruột non!", "speaker": "nurse", "mood": "alert", "log": "HA đẹp giả tạo nhưng mạch mạc treo đang co thắt!" }
       },
       "familyConsent": {
-        "OR": {
-          "question": "Người nhà bật khóc: 'Ổng bụng mềm mà sao phải mổ khẩn vậy bác sĩ? Mổ rồi có giữ được ruột không?'",
-          "options": [
-            { "label": "Giải thích thẳng thắn: tắc mạch ruột diễn tiến từng phút, mở/tái thông sớm mới còn cơ hội giữ ruột sống.", "score": 8, "rep": 6, "min": 2, "reply": "Dạ thôi bác sĩ cứu giùm ổng càng sớm càng tốt… tôi ký liền đây!", "mood": "relieved" },
-            { "label": "Nói mơ hồ: 'Cứ ký để mổ kiểm tra thử coi sao.'", "score": -6, "rep": -8, "min": 4, "reply": "Người nhà lo lắng do dự mãi mới chịu đặt bút ký.", "mood": "worried" },
-            { "label": "Gắt gỏng: 'Hỏi hoài trễ giờ ruột hư hết đừng đổ thừa tôi!'", "score": -14, "rep": -18, "min": 6, "reply": "Bầu không khí cực kỳ căng thẳng, mất 6 phút để trấn an lại.", "mood": "angry" }
-          ]
-        },
-        "ICU": {
-          "question": "Người nhà nghi ngại: 'Thuốc tim ổng bỏ cả tuần rồi, không thông mạch mà nằm ICU có ổn không?'",
-          "options": [
-            { "label": "Lắng nghe nhưng vẫn bảo thủ chọn theo dõi nội khoa.", "score": -6, "rep": -8, "min": 3, "reply": "Người nhà rất bất an.", "mood": "worried" },
-            { "label": "Phớt lờ chi tiết bỏ thuốc chống đông.", "score": -14, "rep": -16, "min": 4, "reply": "Một chi tiết vàng bị bỏ lỡ ngay trước cửa ICU!", "mood": "angry" },
-            { "label": "Hứa sáng mai đánh giá lại.", "score": -10, "rep": -12, "min": 5, "reply": "Thời gian vàng tái thông mạch đang trôi nhanh!", "mood": "worried" }
-          ]
-        }
+        "OR": { "question": "'Ổng bụng mềm mà sao phải mổ khẩn vậy bác sĩ?'", "options": [{ "label": "Giải thích tắc mạch ruột diễn tiến từng phút, tái thông sớm mới cứu được ruột.", "score": 8, "rep": 6, "min": 2, "reply": "Dạ bác sĩ cứu ổng sớm giùm… tôi ký liền!", "mood": "relieved" }, { "label": "'Cứ ký mổ kiểm tra thử.'", "score": -6, "rep": -8, "min": 4, "reply": "Người nhà do dự mãi mới ký.", "mood": "worried" }, { "label": "Gắt: 'Hỏi hoài trễ giờ đừng đổ thừa!'", "score": -14, "rep": -18, "min": 6, "reply": "Không khí căng thẳng mất 6 phút.", "mood": "angry" }] },
+        "ICU": { "question": "'Ổng bỏ thuốc tim cả tuần rồi, nằm ICU ổn không?'", "options": [{ "label": "Vẫn bảo thủ theo dõi nội khoa.", "score": -6, "rep": -8, "min": 3, "reply": "Người nhà rất bất an.", "mood": "worried" }, { "label": "Phớt lờ chi tiết bỏ thuốc chống đông.", "score": -14, "rep": -16, "min": 4, "reply": "Bỏ lỡ chi tiết vàng!", "mood": "angry" }, { "label": "Hẹn sáng mai đánh giá lại.", "score": -10, "rep": -12, "min": 5, "reply": "Giờ vàng đang trôi nhanh!", "mood": "worried" }] }
       },
       "stage5": {
-        "orScenario": {
-          "findingTitle": "Trong phòng mổ: Quai ruột non tím tái + Tắc đoạn gần SMA!",
-          "findingDesc": "Các quai hỗng–hồi tràng tím thẫm giảm nhu động nhưng phần lớn CHƯA đen hoại tử hoàn toàn. Động mạch mạc treo tràng trên mất mạch đập sau gốc.",
-          "visual": "or_ischemia",
-          "mismatch": false,
-          "options": [
-            { "id": "revasc", "name": "Tái thông mạch / Lấy huyết khối SMA + Đánh giá lại tưới máu (cân nhắc second-look)", "desc": "Phục hồi dòng máu cứu đoạn ruột còn sống trước khi cắt lọc hạn chế.", "scoreDelta": 18, "type": "win", "reaction": "BS. Hùng khen lớn: 'Mạch đập lại rồi, ruột bắt đầu hồng dần! Phối hợp kháng đông & second-look quá đẹp!'" },
-            { "id": "resect_no_revasc", "name": "Cắt ngay đoạn ruột tím mà không tái thông mạch", "desc": "Đầu miệng nối vẫn thiếu máu, dễ xì rò và hội chứng ruột ngắn!", "scoreDelta": -16, "type": "warn", "reaction": "BS. Hùng nhắc: 'Không mở thông dòng máu trước thì phần còn lại cũng nguy cơ hoại tử tiếp!'" },
-            { "id": "close_wait", "name": "Đóng bụng chờ sáng mai xem ruột có tự hồng không", "desc": "Để mặc huyết khối tắc kín SMA qua đêm.", "scoreDelta": -28, "type": "lose", "reaction": "BS. Hùng lắc đầu thất vọng: 'Không xử lý tắc mạch thì tới sáng là hoại tử toàn bộ ruột non!'" }
-          ]
-        },
-        "icuScenario": {
-          "findingTitle": "Diễn tiến tại ICU: Hoại tử ruột âm thầm bùng phát!",
-          "findingDesc": "Sau 2 giờ bị đánh lừa bởi 'bụng còn mềm', bệnh nhân bỗng rơi vào sốc nặng, Lactate vọt 11 mmol/L, bụng bắt đầu chướng cứng.",
-          "visual": "icu_deteriorate",
-          "mismatch": true,
-          "options": [
-            { "id": "late_or", "name": "Báo động đỏ mổ khẩn muộn cứu phần ruột còn lại", "desc": "Quá muộn nhiều giờ vàng nhưng vẫn là lựa chọn cuối cùng.", "scoreDelta": -6, "type": "warn", "reaction": "BS. Hùng lắc đầu: 'Phải mổ cứu nguy thôi, nhưng tiên lượng cắt ruột ngắn nặng hơn nhiều rồi…'" },
-            { "id": "stay_icu", "name": "Tiếp tục nằm ICU bù dịch, nâng liều vận mạch", "desc": "Ruột hoại tử toàn bộ không thể hồi phục bằng thuốc.", "scoreDelta": -26, "type": "lose", "reaction": "Toan máu kháng trị — bài học đau đớn về thiếu máu mạc treo cấp." }
-          ]
-        }
+        "orScenario": { "findingTitle": "Trong phòng mổ: Quai ruột tím + Tắc đoạn gần SMA!", "findingDesc": "Hỗng–hồi tràng tím thẫm nhưng chưa đen hoại tử hoàn toàn; SMA mất mạch đập.", "visual": "or_ischemia", "mismatch": false, "options": [{ "id": "revasc", "name": "Lấy huyết khối / Tái thông SMA + Đánh giá lại tưới máu (cân nhắc second-look)", "desc": "Phục hồi dòng máu trước khi cắt lọc hạn chế.", "scoreDelta": 18, "type": "win", "reaction": "BS. Hùng khen: 'Mạch đập lại rồi, ruột hồng dần! Quá đẹp!'" }, { "id": "resect_no_revasc", "name": "Cắt ngay đoạn ruột tím mà không tái thông mạch", "desc": "Miệng nối thiếu máu dễ xì rò và ruột ngắn!", "scoreDelta": -16, "type": "warn", "reaction": "Không mở dòng máu thì ruột còn lại dễ hoại tử tiếp!" }, { "id": "close_wait", "name": "Đóng bụng chờ sáng xem tự hồng không", "desc": "Bỏ mặc huyết khối qua đêm.", "scoreDelta": -28, "type": "lose", "reaction": "Hoại tử toàn bộ ruột non!" }] },
+        "icuScenario": { "findingTitle": "ICU: Hoại tử ruột bùng phát!", "findingDesc": "Sau 2 giờ tụt áp nặng, Lactate 11 mmol/L, bụng chướng cứng.", "visual": "icu_deteriorate", "mismatch": true, "options": [{ "id": "late_or", "name": "Báo động đỏ mổ khẩn muộn", "desc": "Tiên lượng cắt ruột ngắn nặng.", "scoreDelta": -6, "type": "warn", "reaction": "BS. Hùng: 'Quá trễ nhiều giờ vàng rồi…'" }, { "id": "stay_icu", "name": "Tiếp tục tăng vận mạch nằm ICU", "desc": "Ruột hoại tử không hồi phục bằng thuốc.", "scoreDelta": -26, "type": "lose", "reaction": "Toan máu kháng trị!" }] }
       },
-      "dispositionFeedback": {
-        "emergency_surgery": "Xuất sắc! Nhận diện đúng thiếu máu mạc treo cấp sớm và chuyển mổ/tái thông mạch khẩn là cơ hội duy nhất cứu đoạn ruột sống.",
-        "conservative_icu": "SAI LẦM CHÍ MẠNG! Bị đánh lừa bởi 'bụng mềm' nên theo dõi bảo tồn khiến ruột non hoại tử diện rộng."
+      "dispositionFeedback": { "emergency_surgery": "Xuất sắc! Tái thông mạch sớm là cơ hội duy nhất cứu ruột sống.", "conservative_icu": "SAI LẦM! Bị đánh lừa bởi 'bụng mềm' dẫn tới hoại tử ruột diện rộng." },
+      "debriefPearls": ["Đau dữ dội không tương xứng khám bụng + rung nhĩ/bỏ kháng đông + Lactate cao = thiếu máu mạc treo cấp.", "Dùng CTA bụng có cản quang thì động mạch, không dùng CT không thuốc.", "Ưu tiên tái thông mạch trước khi cắt lọc ruột."]
+    },
+    {
+      "id": "case_04",
+      "codeLabel": "Ca #D",
+      "patientName": "Anh Khoa",
+      "familyName": "Mẹ anh Khoa",
+      "patientAge": 24,
+      "trueDiagnosisId": "appendicitis",
+      "trueDiagnosis": "Viêm ruột thừa cấp (sỏi phân)",
+      "correctDisposition": "emergency_surgery",
+      "ecgPattern": "sinus_tach",
+      "initialState": { "hp": 86, "systolicBP": 118, "diastolicBP": 76, "heartRate": 94, "spo2": 99, "temp": "38.1°C", "maxTurns": 8, "presentingComplaint": "Nam, 24 tuổi. Đau âm ỉ quanh rốn từ chiều, nay đau tăng khu trú bụng dưới phải, sốt nhẹ, chán ăn." },
+      "stageIntros": {
+        "stage1": { "speaker": "nurse", "mood": "normal", "text": "Ca này huyết áp ổn nha bác (118/76), sốt nhẹ 38.1°C, đau bụng dưới phải — nhớ rút máu nền luôn." },
+        "stage2": { "speaker": "patient", "mood": "pain", "text": "Hồi chiều đau trên rốn tưởng trúng thực, giờ đi lại nó giật thốn bên hố chậu phải bác ơi…" },
+        "stage3": { "speaker": "nurse", "mood": "normal", "text": "Bác cho siêu âm POCUS tại giường trước xem có thấy ống ruột thừa không nhé!" },
+        "stage4": { "speaker": "senior", "mood": "strict", "text": "Có sỏi phân với phản ứng dội rõ thì lên lịch nội soi luôn nhé — chốt chẩn đoán đi!" }
       },
-      "debriefPearls": [
-        "Kinh điển: 'Đau dữ dội không tương xứng với khám bụng' + rung nhĩ/bỏ kháng đông + toan chuyển hóa/Lactate tăng vọt = nghĩ ngay thiếu máu mạc treo cấp.",
-        "Tiêu chuẩn vàng chẩn đoán là CTA bụng có cản quang (thì động mạch) — CT không thuốc không thay thế được.",
-        "Tránh lạm dụng vận mạch liều cao khi chưa bù đủ dịch; ưu tiên tái thông mạch trước khi cắt lọc ruột và cân nhắc second-look."
-      ]
+      "turnIntents": [
+        { "label": "Viêm thanh mạc lan dần (-4 SH, -1 HA)", "hpDelta": -4, "bpDelta": -1, "hrDelta": 2 },
+        { "label": "Sốt tăng nhẹ, đau hố chậu phải (-5 SH, -2 HA)", "hpDelta": -5, "bpDelta": -2, "hrDelta": 2 },
+        { "label": "Nguy cơ thiếu máu thành ruột thừa (-6 SH, -2 HA)", "hpDelta": -6, "bpDelta": -2, "hrDelta": 3 },
+        { "label": "Dọa hoại tử ruột thừa (-8 SH, -3 HA)", "hpDelta": -8, "bpDelta": -3, "hrDelta": 4 },
+        { "label": "Thủng ruột thừa khu trú (-10 SH, -5 HA)", "hpDelta": -10, "bpDelta": -5, "hrDelta": 5 },
+        { "label": "Viêm phúc mạc khu trú/lan (-12 SH, -6 HA)", "hpDelta": -12, "bpDelta": -6, "hrDelta": 6 },
+        { "label": "Nhiễm khuẩn huyết tiến triển (-14 SH, -7 HA)", "hpDelta": -14, "bpDelta": -7, "hrDelta": 6 },
+        { "label": "Lượt cuối! Vỡ ruột thừa toàn thể", "hpDelta": -16, "bpDelta": -8, "hrDelta": 6 }
+      ],
+      "clueReveals": {
+        "head_history": "Đau thượng vị – quanh rốn 12 giờ trước, nay khu trú rõ HCP; buồn nôn 1 lần, chán ăn.",
+        "family_secret": "'Chiều ở nhà thấy đau bao tử nên mẹ lấy chai dầu nóng chườm với cho uống 1 viên giảm đau…'",
+        "heart_pulse": "Nhịp xoang đều 94 l/p, không loạn nhịp.",
+        "epigastrium": "Thượng vị hiện đã bớt đau, ấn chỉ tức nhẹ.",
+        "abdomen_general": "Điểm McBurney đau chói, phản ứng dội (Blumberg) (+), Rovsing (+); còn vùng đục trước gan!",
+        "back_flank": "Hông lưng phải hơi tức nhẹ khi duỗi chân phải.",
+        "ng_tube": "Chỉ ra ít dịch trong — không cần đặt sonde thường quy.",
+        "pocus": "Cấu trúc ống tận ở HCP đường kính 9,5 mm, không xẹp (dấu bia), có sỏi phân kèm bóng lưng!",
+        "lactate_abg": "pH 7.40 | HCO₃⁻ 24 | Lactate 1.1 mmol/L (bình thường).",
+        "lipase_labs": "WBC 14.6 G/L (Neutrophil 84%) | CRP 48 mg/L | Lipase 34 U/L (BT).",
+        "coag_type": "O Rh(+) | INR 0.98 | aPTT 28.0s | TC 260 G/L.",
+        "xray_upright": "Không liềm hơi dưới hoành, không mức nước – hơi bệnh lý.",
+        "cta_abdomen": "Ruột thừa giãn 10 mm, sỏi phân ở gốc, thâm nhiễm mỡ quanh manh tràng, chưa áp xe."
+      },
+      "reportData": {
+        "heart_pulse": { "title": "ECG 12 chuyển đạo — Nhịp xoang", "visual": "ecg_sinus", "summary": "Nhịp xoang đều ~94 l/p, bình thường." },
+        "pocus": { "title": "Siêu âm hố chậu phải (POCUS)", "visual": "pocus_appendicitis", "summary": "Ống tiêu hóa tận hình bia 9,5 mm không xẹp, có sỏi phân tăng âm ở gốc!" },
+        "xray_upright": { "title": "X-quang ngực – bụng đứng", "visual": "xray_nonspecific", "summary": "Không liềm hơi tự do, không mức nước – hơi." },
+        "cta_abdomen": { "title": "CT bụng có cản quang", "visual": "ct_appendicitis", "summary": "Ruột thừa giãn 10 mm dày thành, sỏi phân cản quang ở gốc, thâm nhiễm mỡ HCP." },
+        "lactate_abg": { "title": "Khí máu động mạch & Lactate", "visual": "lab_table", "rows": [{ "name": "pH", "val": "7.40", "ref": "7.35–7.45", "flag": "" }, { "name": "Lactate", "val": "1.1 mmol/L", "ref": "0.5–2.0", "flag": "" }] },
+        "lipase_labs": { "title": "Hóa sinh & Công thức máu", "visual": "lab_table", "rows": [{ "name": "WBC", "val": "14.6 G/L", "ref": "4–10", "flag": "H" }, { "name": "Neutrophil", "val": "84%", "ref": "45–75%", "flag": "H" }, { "name": "CRP", "val": "48 mg/L", "ref": "< 5", "flag": "H" }, { "name": "Lipase", "val": "34 U/L", "ref": "< 60", "flag": "" }] },
+        "coag_type": { "title": "Đông máu & Nhóm máu", "visual": "lab_table", "rows": [{ "name": "ABO/Rh", "val": "O (+)", "ref": "Dự trù", "flag": "" }, { "name": "INR", "val": "0.98", "ref": "0.8–1.2", "flag": "" }, { "name": "aPTT", "val": "28.0 s", "ref": "25–35 s", "flag": "" }, { "name": "Tiểu cầu", "val": "260 G/L", "ref": "150–450", "flag": "" }] }
+      },
+      "tagReactions": {
+        "oxy_monitor": { "hpDelta": 2, "spo2Delta": 0, "scoreBonus": 3, "speaker": "nurse", "mood": "normal", "log": "Đã gắn monitor theo dõi (SpO₂ 99% ổn định)." },
+        "ng_tube": { "hpDelta": 0, "scoreBonus": -2, "type": "warn", "speaker": "nurse", "mood": "normal", "log": "Viêm ruột thừa chưa vỡ/tắc không cần đặt sonde dạ dày thường quy." },
+        "resuscitation_fluid": { "hpDelta": 5, "bpDelta": 4, "hrDelta": -4, "scoreBonus": 5, "speaker": "nurse", "mood": "happy", "log": "Duy trì dịch truyền chuẩn bị tiền phẫu." },
+        "analgesia_iv": { "hpDelta": 5, "hrDelta": -6, "scoreBonus": 6, "speaker": "patient", "mood": "calm", "log": "Em đỡ thốn hơn nhiều rồi bác sĩ!" },
+        "broad_antibiotics_ppi": { "hpDelta": 5, "scoreBonus": 10, "speaker": "senior", "mood": "happy", "log": "Kháng sinh trước rạch da đúng bài (PPI không bắt buộc)." },
+        "endoscopy": { "hpDelta": -10, "bpDelta": -4, "scoreBonus": -12, "type": "danger", "speaker": "nurse", "mood": "alert", "log": "Nội soi dạ dày sai hướng hoàn toàn khi đau khu trú HCP!" },
+        "vasopressor_early": { "bpDelta": 8, "hrDelta": 5, "scoreBonus": -10, "speaker": "nurse", "mood": "alert", "log": "Bệnh nhân đang HA 118 mà dùng vận mạch là sai chỉ định!" }
+      },
+      "familyConsent": {
+        "OR": { "question": "'Ủa đau ruột thừa mổ nội soi có lớn lắm không bác sĩ? Mẹ lỡ chườm nóng chiều giờ…'", "options": [{ "label": "Giải thích nhẹ nhàng mổ nội soi sớm an toàn, dặn tuyệt đối không chườm nóng khi đau bụng.", "score": 8, "rep": 6, "min": 2, "reply": "Dạ may quá đưa vô kịp… cảm ơn bác sĩ, tôi ký ngay!", "mood": "relieved" }, { "label": "Nói ngắn: 'Bình thường thôi ký đi.'", "score": -5, "rep": -8, "min": 3, "reply": "Mẹ bệnh nhân còn hơi lo nhưng ký giấy.", "mood": "worried" }, { "label": "Trách nặng: 'Chườm nóng cho vỡ ruột thừa luôn hả cô!'", "score": -10, "rep": -14, "min": 5, "reply": "Người nhà hoảng sợ, mất thời gian trấn an.", "mood": "angry" }] },
+        "ICU": { "question": "'Sao siêu âm có sỏi phân mà không mổ hả bác sĩ?'", "options": [{ "label": "Giải thích muốn thử kháng sinh trước.", "score": -4, "rep": -6, "min": 3, "reply": "Người nhà băn khoăn vì biết có sỏi phân dễ vỡ.", "mood": "worried" }, { "label": "Nói qua loa bảo nằm theo dõi.", "score": -10, "rep": -12, "min": 4, "reply": "Mẹ bệnh nhân không yên tâm.", "mood": "worried" }, { "label": "Thúc ký nhanh.", "score": -12, "rep": -14, "min": 5, "reply": "Mất uy tín với gia đình.", "mood": "angry" }] }
+      },
+      "stage5": {
+        "orScenario": { "findingTitle": "Nội soi ổ bụng: Ruột thừa viêm sung huyết mủ, giả mạc HCP", "findingDesc": "Đầu ruột thừa căng phồng có sỏi phân ở gốc, chưa vỡ tự do, gốc manh tràng tốt.", "visual": "or_appendicitis", "mismatch": false, "options": [{ "id": "lap_appy", "name": "Cắt ruột thừa nội soi + Lấy sạch giả mạc, kiểm tra gốc manh tràng", "desc": "Tiêu chuẩn vàng ít xâm lấn, hồi phục nhanh.", "scoreDelta": 18, "type": "win", "reaction": "BS. Hùng gật gù: 'Ca mổ sạch sẽ, mai bệnh nhân ăn cháo được rồi!'" }, { "id": "hemicolectomy", "name": "Cắt nửa đại tràng phải", "desc": "Quá tay khi gốc ruột thừa và manh tràng còn tốt!", "scoreDelta": -18, "type": "warn", "reaction": "BS. Hùng: 'Viêm ruột thừa thường mà cắt đại tràng làm gì cậu?!'" }, { "id": "drain_only", "name": "Chỉ rửa dẫn lưu không cắt ruột thừa", "desc": "Bỏ sót sỏi phân và ruột thừa hoại tử.", "scoreDelta": -24, "type": "lose", "reaction": "Tái phát/viêm phúc mạc sau mổ!" }] },
+        "icuScenario": { "findingTitle": "ICU: Ruột thừa vỡ thứ phát do sỏi phân!", "findingDesc": "Sau 18 giờ bảo tồn, sốt vọt 39.2°C, đau lan khắp bụng, phản ứng thành bụng lan rộng.", "visual": "icu_deteriorate", "mismatch": true, "options": [{ "id": "late_appy", "name": "Chuyển mổ nội soi/mở cấp cứu do thất bại bảo tồn", "desc": "Tăng tỷ lệ áp xe và nhiễm trùng vết mổ.", "scoreDelta": -5, "type": "warn", "reaction": "BS. Hùng: 'Đã có sỏi phân là nguy cơ vỡ cao rồi!'" }, { "id": "wait_more", "name": "Đổi kháng sinh mạnh hơn tiếp tục chờ", "desc": "Nguy cơ viêm phúc mạc nặng.", "scoreDelta": -22, "type": "lose", "reaction": "Sốc nhiễm khuẩn ổ bụng!" }] }
+      },
+      "dispositionFeedback": { "emergency_surgery": "Chuẩn! Viêm ruột thừa cấp có sỏi phân và phản ứng dội rõ ưu tiên nội soi cắt ruột thừa sớm.", "conservative_icu": "Không tối ưu! Sự hiện diện của sỏi phân làm tăng cao nguy cơ thất bại kháng sinh và vỡ ruột thừa." },
+      "debriefPearls": ["Đau di chuyển từ thượng vị/quanh rốn xuống HCP + McBurney/Blumberg (+) + sốt nhẹ/BC tăng chuyển trái.", "Siêu âm có dấu bia > 6 mm không xẹp và sỏi phân → ưu tiên nội soi cắt ruột thừa sớm thay vì điều trị kháng sinh đơn thuần.", "Không phải ca ngoại khoa nào cũng tụt huyết áp lúc nhập viện; dặn dân tuyệt đối không chườm nóng bụng."]
+    },
+    {
+      "id": "case_05",
+      "codeLabel": "Ca #E",
+      "patientName": "Cô Mai",
+      "familyName": "Chồng cô Mai",
+      "patientAge": 46,
+      "trueDiagnosisId": "bowel_obstruction",
+      "trueDiagnosis": "Tắc ruột cơ học do dây dính (chưa nghẹt)",
+      "correctDisposition": "conservative_icu",
+      "ecgPattern": "sinus_tach",
+      "initialState": { "hp": 82, "systolicBP": 108, "diastolicBP": 70, "heartRate": 98, "spo2": 98, "temp": "37.0°C", "maxTurns": 8, "presentingComplaint": "Nữ, 46 tuổi. Đau quặn bụng từng cơn 10 giờ nay, nôn dịch vàng xanh, chưa trung đại tiện." },
+      "stageIntros": {
+        "stage1": { "speaker": "nurse", "mood": "normal", "text": "Bệnh nhân nôn nhiều, bụng hơi chướng, HA 108/70, KHÔNG sốt. Đặt sonde dạ dày sớm hay rút máu trước bác?" },
+        "stage2": { "speaker": "patient", "mood": "pain", "text": "Cứ 10 phút nó quặn lên một cơn rồi lại dịu bác ơi… ói ra dịch đắng xanh hoài…" },
+        "stage3": { "speaker": "nurse", "mood": "normal", "text": "Bác xem kỹ dấu nghẹt ruột (sốt, Lactate, CT thành ruột) trước khi quyết mổ nha!" },
+        "stage4": { "speaker": "senior", "mood": "strict", "text": "Chưa chắc cứ tắc ruột là mổ liền đâu nha cậu! Kiểm tra xem có dấu nghẹt không đi!" }
+      },
+      "turnIntents": [
+        { "label": "Ứ dịch nôn & mất điện giải (-4 SH, -2 HA)", "hpDelta": -4, "bpDelta": -2, "hrDelta": 2 },
+        { "label": "Cô đặc máu nhẹ (-5 SH, -3 HA)", "hpDelta": -5, "bpDelta": -3, "hrDelta": 3 },
+        { "label": "Chướng quai ruột tăng (-6 SH, -3 HA)", "hpDelta": -6, "bpDelta": -3, "hrDelta": 3 },
+        { "label": "Hạ Kali do nôn nhiều (-7 SH, -4 HA)", "hpDelta": -7, "bpDelta": -4, "hrDelta": 4 },
+        { "label": "Nguy cơ hít sặc/giảm thể tích (-8 SH, -5 HA)", "hpDelta": -8, "bpDelta": -5, "hrDelta": 4 },
+        { "label": "Cần giải áp sớm (-10 SH, -5 HA)", "hpDelta": -10, "bpDelta": -5, "hrDelta": 5 },
+        { "label": "Nguy cơ mất nước nặng (-12 SH, -6 HA)", "hpDelta": -12, "bpDelta": -6, "hrDelta": 5 },
+        { "label": "Lượt cuối! Quá thời gian xử trí bảo tồn", "hpDelta": -14, "bpDelta": -7, "hrDelta": 6 }
+      ],
+      "clueReveals": {
+        "head_history": "Đau quặn từng cơn rõ rệt, nôn dịch mật, bí trung đại tiện hoàn toàn 10 giờ nay.",
+        "family_secret": "'Cách đây 4 năm bả mổ mở phụ khoa, năm ngoái từng bị tương tự vô đặt ống xì hơi là hết!'",
+        "heart_pulse": "Nhịp xoang đều 98 l/p, không loạn nhịp.",
+        "epigastrium": "Căng tức nhẹ do chướng hơi, KHÔNG đề kháng khu trú.",
+        "abdomen_general": "Sẹo mổ cũ đường giữa dưới rốn! Bụng chướng mềm, quai ruột nổi từng cơn, âm ruột tăng âm sắc kim loại; KHÔNG phản ứng thành bụng!",
+        "back_flank": "Không đau lưng, không hông.",
+        "ng_tube": "Ra 450 mL dịch vàng xanh ứ đọng — bệnh nhân đỡ chướng và hết nôn ngay!",
+        "pocus": "Quai ruột non giãn 3,6 cm chứa dịch, còn nhu động tới lui, thành mỏng, không dịch tự do nhiều.",
+        "lactate_abg": "pH 7.43 | HCO₃⁻ 26 (kiềm nhẹ do nôn) | Lactate 1.4 mmol/L (BÌNH THƯỜNG — chưa thiếu máu ruột!).",
+        "lipase_labs": "WBC 9.4 G/L (BT!) | Hct 46% | K⁺ 3.2 mmol/L (hạ nhẹ) | Lipase 41 U/L (BT).",
+        "coag_type": "A Rh(+) | INR 1.02 | aPTT 29.0s | TC 235 G/L.",
+        "xray_upright": "Nhiều mức nước – hơi xếp tầng bậc thang trung tâm bụng, KHÔNG liềm hơi dưới hoành!",
+        "cta_abdomen": "Điểm chuyển tiếp hồi tràng nghi dây dính; thành ruột ngấm thuốc đều tốt, KHÔNG khí thành ruột/xoắn mạch!"
+      },
+      "reportData": {
+        "heart_pulse": { "title": "ECG 12 chuyển đạo — Nhịp xoang", "visual": "ecg_sinus", "summary": "Nhịp xoang đều ~98 l/p, sóng T hơi dẹt nhẹ gợi ý hạ Kali." },
+        "pocus": { "title": "Siêu âm POCUS — Quai ruột non", "visual": "pocus_bowel", "summary": "Quai ruột non giãn 3,6 cm ứ dịch còn nhu động, thành ruột mỏng đều." },
+        "xray_upright": { "title": "X-quang ngực – bụng đứng", "visual": "xray_air_fluid", "summary": "Nhiều mức nước – hơi đáy rộng vòm thấp xếp tầng ở trung tâm (tắc ruột non), không liềm hơi." },
+        "cta_abdomen": { "title": "CT bụng có cản quang", "visual": "ct_obstruction", "summary": "Điểm chuyển tiếp ở hồi tràng giữa nghi dây dính; thành ruột ngấm thuốc tốt, không dấu nghẹt/xoắn." },
+        "lactate_abg": { "title": "Khí máu động mạch & Lactate", "visual": "lab_table", "rows": [{ "name": "pH", "val": "7.43", "ref": "7.35–7.45", "flag": "" }, { "name": "HCO₃⁻", "val": "26", "ref": "22–26", "flag": "" }, { "name": "Lactate", "val": "1.4 mmol/L", "ref": "0.5–2.0", "flag": "" }] },
+        "lipase_labs": { "title": "Hóa sinh & Công thức máu", "visual": "lab_table", "rows": [{ "name": "WBC", "val": "9.4 G/L", "ref": "4–10", "flag": "" }, { "name": "Hct", "val": "46%", "ref": "37–47%", "flag": "" }, { "name": "Kali (K⁺)", "val": "3.2 mmol/L", "ref": "3.5–5.0", "flag": "L" }, { "name": "Lipase", "val": "41 U/L", "ref": "< 60", "flag": "" }] },
+        "coag_type": { "title": "Đông máu & Nhóm máu", "visual": "lab_table", "rows": [{ "name": "ABO/Rh", "val": "A (+)", "ref": "Dự trù", "flag": "" }, { "name": "INR", "val": "1.02", "ref": "0.8–1.2", "flag": "" }, { "name": "aPTT", "val": "29.0 s", "ref": "25–35 s", "flag": "" }, { "name": "Tiểu cầu", "val": "235 G/L", "ref": "150–450", "flag": "" }] }
+      },
+      "tagReactions": {
+        "oxy_monitor": { "hpDelta": 2, "scoreBonus": 3, "speaker": "nurse", "mood": "normal", "log": "Đã gắn monitor theo dõi (SpO₂ 98%)." },
+        "ng_tube": { "hpDelta": 10, "scoreBonus": 12, "speaker": "patient", "mood": "calm", "log": "Rút 450 mL dịch ứ đọng — bước vàng giúp giảm áp ruột và bớt nôn ngay!" },
+        "resuscitation_fluid": { "hpDelta": 10, "bpDelta": 8, "hrDelta": -6, "scoreBonus": 10, "speaker": "nurse", "mood": "happy", "log": "Bù dịch & điều chỉnh điện giải (lưu ý bù Kali do nôn nhiều)." },
+        "analgesia_iv": { "hpDelta": 6, "hrDelta": -5, "scoreBonus": 6, "speaker": "patient", "mood": "calm", "log": "Giảm đau quặn rõ rệt." },
+        "broad_antibiotics_ppi": { "hpDelta": 0, "scoreBonus": -4, "type": "warn", "speaker": "senior", "mood": "strict", "log": "Không sốt, WBC bình thường, chưa dấu nghẹt — không cần kháng sinh thường quy!" },
+        "endoscopy": { "hpDelta": -14, "bpDelta": -4, "scoreBonus": -15, "type": "danger", "speaker": "nurse", "mood": "alert", "log": "Dạ dày đang ứ 450 mL dịch — nội soi gây nguy cơ hít sặc nặng!" },
+        "vasopressor_early": { "bpDelta": 8, "hrDelta": 5, "scoreBonus": -10, "speaker": "nurse", "mood": "alert", "log": "HA đang 108, dùng vận mạch là sai chỉ định!" }
+      },
+      "familyConsent": {
+        "ICU": { "question": "'Tắc ruột mà không mổ lỡ nó vỡ thì sao bác sĩ?'", "options": [{ "label": "Giải thích rõ chưa có dấu nghẹt; đặt sonde, bù dịch, theo dõi sát và chỉ mổ nếu diễn tiến xấu hoặc không thông.", "score": 8, "rep": 6, "min": 2, "reply": "À lần trước bả cũng hết như vậy! Cảm ơn bác sĩ, tôi ký ngay.", "mood": "relieved" }, { "label": "Nói ngắn: 'Để coi thử.'", "score": -6, "rep": -8, "min": 4, "reply": "Chồng bệnh nhân còn lo lắng.", "mood": "worried" }, { "label": "Hứa chắc không bao giờ phải mổ.", "score": -10, "rep": -12, "min": 4, "reply": "Khoảng 20–30% ca dính vẫn có thể cần mổ nếu thất bại bảo tồn.", "mood": "worried" }] },
+        "OR": { "question": "'Chưa có dấu hiệu nghẹt sao lại mổ liền vậy bác sĩ?'", "options": [{ "label": "Giải thích muốn mở bụng cắt dây dính sớm.", "score": -6, "rep": -8, "min": 3, "reply": "Người nhà băn khoăn vì lần trước khỏi bảo tồn.", "mood": "worried" }, { "label": "Giục ký không giải thích.", "score": -12, "rep": -14, "min": 5, "reply": "Gia đình rất không hài lòng.", "mood": "angry" }, { "label": "Bảo sợ tắc nặng thêm.", "score": -8, "rep": -10, "min": 4, "reply": "Người nhà miễn cưỡng ký.", "mood": "worried" }] }
+      },
+      "stage5": {
+        "icuScenario": { "findingTitle": "Theo dõi bảo tồn: Chọn phác đồ 24–48 giờ đầu", "findingDesc": "Sau giải áp dạ dày và bù dịch, bụng bớt chướng dần, mạch hạ về 86 l/p.", "visual": "icu_stable", "mismatch": false, "options": [{ "id": "cons_ok", "name": "Nhịn ăn + Sonde dạ dày + Bù dịch & Kali + Theo dõi sát dấu nghẹt (cân nhắc cản quang tan trong nước)", "desc": "Chuẩn điều trị tắc ruột dính chưa biến chứng.", "scoreDelta": 18, "type": "win", "reaction": "BS. Hùng gật đầu: 'Sáng mai có khả năng trung tiện lại, tránh được một cuộc mổ tạo thêm dây dính!'" }, { "id": "enema", "name": "Thụt tháo mạnh & uống thuốc nhuận tràng kích thích nhu động", "desc": "Gây tăng áp lực quai ruột đang tắc → nguy cơ vỡ ruột!", "scoreDelta": -24, "type": "lose", "reaction": "TUYỆT ĐỐI KHÔNG dùng thuốc tăng nhu động khi nghi tắc ruột cơ học!" }, { "id": "feed_now", "name": "Rút sonde cho uống sữa luôn vì hết nôn", "desc": "Quá sớm khi chưa trung tiện lại.", "scoreDelta": -16, "type": "warn", "reaction": "Chướng nôn trở lại ngay!" }] },
+        "orScenario": { "findingTitle": "TRONG PHÒNG MỔ: Dây dính mảnh, ruột HOÀN TOÀN HỒNG!", "findingDesc": "Không có thiếu máu, không xoắn, không dịch bẩn — đa số ca này sẽ tự thông nhờ đặt sonde!", "visual": "or_obstruction", "mismatch": true, "options": [{ "id": "adhesiolysis", "name": "Gỡ dính nhẹ nhàng tránh rách thanh mạc & đóng bụng", "desc": "Hạn chế sang chấn tối đa.", "scoreDelta": -4, "type": "warn", "reaction": "BS. Hùng: 'Mổ sớm ca này làm tăng nguy cơ hình thành dây dính mới về sau đó nha!'" }, { "id": "resect_healthy", "name": "Cắt đoạn ruột vẫn còn hồng cho chắc", "desc": "Cắt bỏ ruột lành vô ích.", "scoreDelta": -26, "type": "lose", "reaction": "Tai biến phẫu thuật không cần thiết!" }] }
+      },
+      "dispositionFeedback": { "conservative_icu": "Rất tỉnh táo! Tắc ruột cơ học do dây dính chưa có dấu nghẹt điều trị bảo tồn (sonde dạ dày, bù dịch/điện giải, theo dõi sát) là chuẩn.", "emergency_surgery": "Hơi vội tay! Không có dấu nghẹt/thiếu máu/viêm phúc mạc — mổ sớm làm tăng nguy cơ rách ruột và dính tái phát." },
+      "debriefPearls": ["Đau quặn + nôn + bí trung đại tiện + sẹo mổ cũ + X-quang mức nước – hơi xếp tầng = tắc ruột cơ học do dây dính.", "Chưa có dấu nghẹt (không sốt, bụng mềm, WBC và Lactate BT, CT không thiếu máu thành ruột) → ưu tiên điều trị bảo tồn trước.", "Sonde dạ dày giải áp + bù dịch/Kali là trụ cột; tuyệt đối tránh thuốc nhuận tràng kích thích nhu động."]
+    },
+    {
+      "id": "case_06",
+      "codeLabel": "Ca #F",
+      "patientName": "Chị Hoa",
+      "familyName": "Chồng chị Hoa",
+      "patientAge": 48,
+      "trueDiagnosisId": "cholecystitis",
+      "trueDiagnosis": "Viêm túi mật cấp do sỏi",
+      "correctDisposition": "emergency_surgery",
+      "ecgPattern": "sinus_tach",
+      "initialState": { "hp": 84, "systolicBP": 114, "diastolicBP": 72, "heartRate": 102, "spo2": 98, "temp": "38.3°C", "maxTurns": 8, "presentingComplaint": "Nữ, 48 tuổi. Đau liên tục hạ sườn phải 8 giờ nay sau bữa ăn nhiều dầu mỡ, sốt 38.3°C, buồn nôn." },
+      "stageIntros": {
+        "stage1": { "speaker": "nurse", "mood": "normal", "text": "Ca mới: nữ 48 tuổi đau HSP sau tiệc, sốt 38.3°C, HA 114/72 ổn định — nhớ lấy bilan đông máu sẵn!" },
+        "stage2": { "speaker": "patient", "mood": "pain", "text": "Em đau tức dưới sườn phải không dứt, lan lên vai phải bác ơi, hít sâu vào là chói luôn…" },
+        "stage3": { "speaker": "nurse", "mood": "normal", "text": "Nhớ kiểm tra Lipase và đường mật trên siêu âm để phân biệt với viêm tụy hay viêm đường mật!" },
+        "stage4": { "speaker": "senior", "mood": "strict", "text": "Túi mật căng dày thành, có sỏi kẹt cổ thì lên lịch cắt túi mật nội soi sớm theo TG18 nhé!" }
+      },
+      "turnIntents": [
+        { "label": "Viêm phù nề túi mật tăng (-4 SH, -1 HA)", "hpDelta": -4, "bpDelta": -1, "hrDelta": 2 },
+        { "label": "Sốt & đau HSP kéo dài (-5 SH, -2 HA)", "hpDelta": -5, "bpDelta": -2, "hrDelta": 3 },
+        { "label": "Ứ mủ túi mật đe dọa (-7 SH, -3 HA)", "hpDelta": -7, "bpDelta": -3, "hrDelta": 3 },
+        { "label": "Nguy cơ hoại tử vách túi mật (-9 SH, -4 HA)", "hpDelta": -9, "bpDelta": -4, "hrDelta": 4 },
+        { "label": "Dọa thủng thấm mật (-11 SH, -5 HA)", "hpDelta": -11, "bpDelta": -5, "hrDelta": 5 },
+        { "label": "Viêm phúc mạc mật khu trú (-13 SH, -6 HA)", "hpDelta": -13, "bpDelta": -6, "hrDelta": 5 },
+        { "label": "Nhiễm khuẩn huyết nặng dần (-15 SH, -7 HA)", "hpDelta": -15, "bpDelta": -7, "hrDelta": 6 },
+        { "label": "Lượt cuối! Hoại tử thủng túi mật", "hpDelta": -17, "bpDelta": -8, "hrDelta": 6 }
+      ],
+      "clueReveals": {
+        "head_history": "Đau HSP liên tục > 6 giờ sau bữa ăn nhiều mỡ, sốt 38.3°C, không hết khi nghỉ.",
+        "family_secret": "'Trước đây vài lần ăn đồ béo cũng đau HSP nhưng 1 tiếng tự hết, bữa nay đau suốt không đỡ…'",
+        "heart_pulse": "Nhịp xoang nhanh đều 102 l/p.",
+        "epigastrium": "Tức nhẹ thượng vị, đau nhiều nhất lệch hẳn sang hạ sườn phải.",
+        "abdomen_general": "Dấu MURPHY DƯƠNG TÍNH (ngưng thở đột ngột khi ấn HSP lúc hít sâu), củng mạc mắt KHÔNG vàng!",
+        "back_flank": "Đau lan nhẹ lên vùng dưới bả vai phải.",
+        "ng_tube": "Chỉ ra ít dịch dạ dày trong — không cần đặt sonde thường quy.",
+        "pocus": "Túi mật căng to (4,5 cm), thành dày 5,2 mm hai lớp phù nề, sỏi 14 mm kẹt cổ túi mật; OMC 4 mm không giãn!",
+        "lactate_abg": "pH 7.39 | Lactate 1.6 mmol/L.",
+        "lipase_labs": "WBC 15.2 G/L | CRP 86 mg/L | Bilirubin TP 1.1 (BT) | Lipase 38 U/L (BT).",
+        "coag_type": "B Rh(+) | INR 1.03 | aPTT 29.8s | TC 245 G/L.",
+        "xray_upright": "Không liềm hơi dưới hoành.",
+        "cta_abdomen": "Túi mật căng dày thành, thâm nhiễm mỡ giường túi mật; đường mật và tụy bình thường."
+      },
+      "reportData": {
+        "heart_pulse": { "title": "ECG 12 chuyển đạo — Nhịp xoang", "visual": "ecg_sinus", "summary": "Nhịp xoang đều ~102 l/p." },
+        "pocus": { "title": "Siêu âm POCUS — Túi mật", "visual": "pocus_cholecystitis", "summary": "Thành túi mật dày 5,2 mm hai lớp phù nề, sỏi 14 mm kẹt cổ, dịch mỏng quanh túi mật; OMC không giãn." },
+        "xray_upright": { "title": "X-quang ngực – bụng đứng", "visual": "xray_nonspecific", "summary": "Không liềm hơi dưới hoành." },
+        "cta_abdomen": { "title": "CT bụng có cản quang", "visual": "ct_cholecystitis", "summary": "Túi mật căng dày thành ngấm thuốc mạnh, thâm nhiễm mỡ giường túi mật; tụy bình thường." },
+        "lactate_abg": { "title": "Khí máu động mạch & Lactate", "visual": "lab_table", "rows": [{ "name": "pH", "val": "7.39", "ref": "7.35–7.45", "flag": "" }, { "name": "Lactate", "val": "1.6 mmol/L", "ref": "0.5–2.0", "flag": "" }] },
+        "lipase_labs": { "title": "Hóa sinh & Công thức máu", "visual": "lab_table", "rows": [{ "name": "WBC", "val": "15.2 G/L", "ref": "4–10", "flag": "H" }, { "name": "CRP", "val": "86 mg/L", "ref": "< 5", "flag": "H" }, { "name": "Bilirubin TP", "val": "1.1 mg/dL", "ref": "< 1.2", "flag": "" }, { "name": "Lipase", "val": "38 U/L", "ref": "< 60", "flag": "" }] },
+        "coag_type": { "title": "Đông máu & Nhóm máu", "visual": "lab_table", "rows": [{ "name": "ABO/Rh", "val": "B (+)", "ref": "Dự trù", "flag": "" }, { "name": "INR", "val": "1.03", "ref": "0.8–1.2", "flag": "" }, { "name": "aPTT", "val": "29.8 s", "ref": "25–35 s", "flag": "" }, { "name": "Tiểu cầu", "val": "245 G/L", "ref": "150–450", "flag": "" }] }
+      },
+      "tagReactions": {
+        "oxy_monitor": { "hpDelta": 2, "scoreBonus": 3, "speaker": "nurse", "mood": "normal", "log": "Đã gắn monitor theo dõi." },
+        "ng_tube": { "hpDelta": 0, "scoreBonus": -2, "type": "warn", "speaker": "nurse", "mood": "normal", "log": "Không cần đặt sonde dạ dày thường quy khi không nôn ồ ạt." },
+        "resuscitation_fluid": { "hpDelta": 6, "bpDelta": 4, "hrDelta": -4, "scoreBonus": 6, "speaker": "nurse", "mood": "happy", "log": "Truyền dịch hồi sức chuẩn bị mổ." },
+        "analgesia_iv": { "hpDelta": 7, "hrDelta": -6, "scoreBonus": 8, "speaker": "patient", "mood": "calm", "log": "Bớt chói hẳn rồi bác sĩ!" },
+        "broad_antibiotics_ppi": { "hpDelta": 6, "scoreBonus": 10, "speaker": "senior", "mood": "happy", "log": "Chuẩn! Kháng sinh TM phù hợp trong viêm túi mật cấp TG18." },
+        "endoscopy": { "hpDelta": -10, "bpDelta": -4, "scoreBonus": -12, "type": "danger", "speaker": "nurse", "mood": "alert", "log": "Nội soi dạ dày không giúp ích cho viêm túi mật cấp!" },
+        "vasopressor_early": { "bpDelta": 8, "hrDelta": 5, "scoreBonus": -10, "speaker": "nurse", "mood": "alert", "log": "HA đang 114, dùng vận mạch là sai!" }
+      },
+      "familyConsent": {
+        "OR": { "question": "'Ủa cắt bỏ túi mật luôn rồi mai mốt bả ăn uống sao bác sĩ?'", "options": [{ "label": "Giải thích mổ nội soi sớm giảm tái phát, không có túi mật vẫn sống bình thường (hạn chế đồ quá béo ban đầu).", "score": 8, "rep": 6, "min": 2, "reply": "Dạ vậy yên tâm quá, tôi ký cho bả mổ sớm!", "mood": "relieved" }, { "label": "Nói ngắn: 'Không sao đâu ký đi.'", "score": -5, "rep": -8, "min": 3, "reply": "Người nhà vẫn còn băn khoăn.", "mood": "worried" }, { "label": "Bảo cắt xong ăn uống gì cũng được như cũ tuyệt đối.", "score": -8, "rep": -8, "min": 3, "reply": "Nên dặn hạn chế mỡ béo giai đoạn đầu để đỡ tiêu chảy.", "mood": "worried" }] },
+        "ICU": { "question": "'Chồng tôi nghe nói viêm túi mật mổ sớm tốt hơn sao lại để nằm?'", "options": [{ "label": "Giải thích muốn thử kháng sinh nguội.", "score": -4, "rep": -6, "min": 3, "reply": "Vẫn có nguy cơ thất bại phải mổ trong tình trạng dính khó hơn.", "mood": "worried" }, { "label": "Trả lời qua loa.", "score": -10, "rep": -12, "min": 4, "reply": "Người nhà lo lắng.", "mood": "worried" }, { "label": "Thúc ký nhanh.", "score": -12, "rep": -14, "min": 5, "reply": "Mất uy tín.", "mood": "angry" }] }
+      },
+      "stage5": {
+        "orScenario": { "findingTitle": "Nội soi ổ bụng: Túi mật căng phù nề, sỏi kẹt cổ", "findingDesc": "Thành túi mật viêm đỏ dày, không thủng, OMC không giãn. Phẫu tích tam giác Calot.", "visual": "or_cholecystitis", "mismatch": false, "options": [{ "id": "lap_chole", "name": "Cắt túi mật nội soi sớm (đảm bảo Critical View of Safety)", "desc": "Phòng ngừa tổn thương đường mật và tái phát.", "scoreDelta": 18, "type": "win", "reaction": "BS. Hùng khen: 'Thấy rõ ống túi mật – động mạch túi mật trước khi kẹp, chuẩn mực!'" }, { "id": "ptgb_drain", "name": "Chỉ chọc hút túi mật qua da dù bệnh nhân khỏe", "desc": "Chỉ dành cho ca quá nặng không chịu nổi gây mê.", "scoreDelta": -10, "type": "warn", "reaction": "Ca này đủ sức cắt túi mật nội soi sớm mà cậu!" }, { "id": "cbd_explore", "name": "Tự ý mở ống mật chủ thám sát", "desc": "Không có chỉ định khi OMC không giãn, Bilirubin bình thường!", "scoreDelta": -22, "type": "lose", "reaction": "Tăng nguy cơ hẹp/rò đường mật vô ích!" }] },
+        "icuScenario": { "findingTitle": "ICU: Viêm túi mật hoại tử / thấm mật!", "findingDesc": "Đau HSP tăng dữ dội, sốt cao hơn 39°C sau điều trị bảo tồn không đáp ứng.", "visual": "icu_deteriorate", "mismatch": true, "options": [{ "id": "delayed_chole", "name": "Chuyển mổ cấp cứu muộn (nguy cơ phải chuyển mổ mở cao)", "desc": "Viêm dính nặng làm cuộc mổ khó hơn nhiều.", "scoreDelta": -6, "type": "warn", "reaction": "BS. Hùng: 'Mổ sớm lúc đầu là đẹp rồi…'" }, { "id": "keep_abx", "name": "Tiếp tục chờ kháng sinh ngấm", "desc": "Nguy cơ thủng túi mật viêm phúc mạc mật!", "scoreDelta": -22, "type": "lose", "reaction": "Sốc nhiễm khuẩn mật!" }] }
+      },
+      "dispositionFeedback": { "emergency_surgery": "Chuẩn! Viêm túi mật cấp do sỏi trên bệnh nhân đủ điều kiện phẫu thuật ưu tiên cắt túi mật nội soi sớm (TG18).", "conservative_icu": "Bỏ lỡ cửa sổ mổ nội soi sớm — tăng nguy cơ hoại tử túi mật và tái phát." },
+      "debriefPearls": ["Tiêu chuẩn TG18: đau HSP + Murphy (+) + sốt/WBC/CRP tăng + siêu âm thành > 4 mm, sỏi kẹt cổ/dịch quanh túi mật.", "Phân biệt với viêm tụy (Lipase BT) và viêm đường mật (Bilirubin BT, không vàng da, OMC không giãn).", "Cắt túi mật nội soi sớm luôn tuân thủ nguyên tắc 'Critical View of Safety' trước khi kẹp cắt."]
+    },
+    {
+      "id": "case_07",
+      "codeLabel": "Ca #G",
+      "patientName": "Bác Bình",
+      "familyName": "Con gái bác Bình",
+      "patientAge": 62,
+      "trueDiagnosisId": "cholangitis",
+      "trueDiagnosis": "Viêm đường mật cấp do sỏi OMC",
+      "correctDisposition": "conservative_icu",
+      "ecgPattern": "sinus_tach",
+      "initialState": { "hp": 72, "systolicBP": 92, "diastolicBP": 60, "heartRate": 112, "spo2": 96, "temp": "39.2°C", "maxTurns": 8, "presentingComplaint": "Nam, 62 tuổi. Đau hạ sườn phải kèm sốt cao rét run 39.2°C, mệt lả, người nhà thấy mắt hơi vàng." },
+      "stageIntros": {
+        "stage1": { "speaker": "nurse", "mood": "alert", "text": "Bác ơi bác Bình sốt 39.2°C rét run, HA tụt sát ngưỡng 92/60, củng mạc vàng rõ! Cho dịch + oxy nhanh!" },
+        "stage2": { "speaker": "patient", "mood": "pain", "text": "Rét… rét run quá bác sĩ ơi… đau tức dưới sườn phải… đi tiểu nước vàng đậm như trà…" },
+        "stage3": { "speaker": "nurse", "mood": "normal", "text": "Nghi tam chứng Charcot lắm bác! Siêu âm đo OMC và làm Bilirubin sớm nha, KS phổ rộng nữa!" },
+        "stage4": { "speaker": "senior", "mood": "strict", "text": "Ca nhiễm khuẩn đường mật này CẤM đẩy mở bụng mù quáng nhé! Chốt hướng giải áp qua ERCP / ICU!" }
+      },
+      "turnIntents": [
+        { "label": "Nhiễm khuẩn đường mật tăng (-6 SH, -4 HA)", "hpDelta": -6, "bpDelta": -4, "hrDelta": 3 },
+        { "label": "Sốc nhiễm khuẩn mật sớm (-8 SH, -5 HA)", "hpDelta": -8, "bpDelta": -5, "hrDelta": 4 },
+        { "label": "Áp lực đường mật tăng cao (-10 SH, -5 HA)", "hpDelta": -10, "bpDelta": -5, "hrDelta": 4 },
+        { "label": "Ngũ chứng Reynolds đe dọa (-12 SH, -6 HA)", "hpDelta": -12, "bpDelta": -6, "hrDelta": 5 },
+        { "label": "Rối loạn tri giác / tụt áp sâu (-14 SH, -7 HA)", "hpDelta": -14, "bpDelta": -7, "hrDelta": 5 },
+        { "label": "Suy đa tạng đe dọa (-15 SH, -7 HA)", "hpDelta": -15, "bpDelta": -7, "hrDelta": 6 },
+        { "label": "Sốc nhiễm khuẩn nặng (-17 SH, -8 HA)", "hpDelta": -17, "bpDelta": -8, "hrDelta": 6 },
+        { "label": "Lượt cuối! Quá giờ vàng giải áp mật", "hpDelta": -19, "bpDelta": -9, "hrDelta": 6 }
+      ],
+      "clueReveals": {
+        "head_history": "Đau HSP → sốt cao rét run → vàng mắt (Tam chứng Charcot!), nước tiểu sẫm màu như nước trà.",
+        "family_secret": "'Ba có sỏi mật nhiều năm nhưng sợ mổ không điều trị; 2 ngày nay ăn uống kém, tiểu nâu sẫm…'",
+        "heart_pulse": "Nhịp xoang nhanh đều 112 l/p, không loạn nhịp.",
+        "epigastrium": "Ấn tức thượng vị lệch phải.",
+        "abdomen_general": "Củng mạc mắt VÀNG RÕ! Ấn đau tức HSP, đề kháng nhẹ, không co cứng gỗ.",
+        "back_flank": "Không đau điểm sườn lưng rõ.",
+        "ng_tube": "Dịch trong, không bắt buộc.",
+        "pocus": "Giãn đường mật trong và ngoài gan, OMC giãn 14 mm, nghi có sỏi kẹt đoạn thấp OMC!",
+        "lactate_abg": "pH 7.32 | HCO₃⁻ 19 | Lactate 3.4 mmol/L.",
+        "lipase_labs": "WBC 18.6 G/L | Bilirubin TP 6.8 mg/dL (trực tiếp 5.1) | ALP 420 U/L | Lipase 52 U/L (BT).",
+        "coag_type": "O Rh(+) | INR 1.24 | aPTT 33.2s | TC 165 G/L.",
+        "xray_upright": "Không liềm hơi dưới hoành.",
+        "cta_abdomen": "Đường mật giãn lớn, sỏi cản quang kẹt đoạn cuối OMC; tụy bình thường."
+      },
+      "reportData": {
+        "heart_pulse": { "title": "ECG 12 chuyển đạo — Nhịp nhanh xoang", "visual": "ecg_sinus", "summary": "Nhịp xoang nhanh ~112 l/p." },
+        "pocus": { "title": "Siêu âm POCUS — Ống mật chủ", "visual": "pocus_cbd_dilated", "summary": "OMC giãn 14 mm kèm sỏi cản âm đoạn thấp + bóng lưng; giãn đường mật trong gan." },
+        "xray_upright": { "title": "X-quang ngực – bụng đứng", "visual": "xray_nonspecific", "summary": "Không liềm hơi dưới hoành." },
+        "cta_abdomen": { "title": "CT bụng có cản quang", "visual": "ct_cholangitis", "summary": "Giãn đường mật trong/ngoài gan do sỏi kẹt đoạn cuối OMC." },
+        "lactate_abg": { "title": "Khí máu động mạch & Lactate", "visual": "lab_table", "rows": [{ "name": "pH", "val": "7.32", "ref": "7.35–7.45", "flag": "L" }, { "name": "Lactate", "val": "3.4 mmol/L", "ref": "0.5–2.0", "flag": "H" }] },
+        "lipase_labs": { "title": "Hóa sinh mật & CTM", "visual": "lab_table", "rows": [{ "name": "WBC", "val": "18.6 G/L", "ref": "4–10", "flag": "H" }, { "name": "Bilirubin TP", "val": "6.8 mg/dL", "ref": "< 1.2", "flag": "H" }, { "name": "ALP", "val": "420 U/L", "ref": "40–130", "flag": "H" }, { "name": "Lipase", "val": "52 U/L", "ref": "< 60", "flag": "" }] },
+        "coag_type": { "title": "Đông máu & Nhóm máu", "visual": "lab_table", "rows": [{ "name": "ABO/Rh", "val": "O (+)", "ref": "Dự trù", "flag": "" }, { "name": "INR", "val": "1.24", "ref": "0.8–1.2", "flag": "H" }, { "name": "Tiểu cầu", "val": "165 G/L", "ref": "150–450", "flag": "" }] }
+      },
+      "tagReactions": {
+        "oxy_monitor": { "hpDelta": 4, "spo2Delta": 2, "scoreBonus": 5, "speaker": "nurse", "mood": "happy", "log": "Đã gắn monitor & thở oxy." },
+        "ng_tube": { "hpDelta": 0, "scoreBonus": -1, "type": "warn", "speaker": "nurse", "mood": "normal", "log": "Không bắt buộc nếu không nôn nhiều." },
+        "resuscitation_fluid": { "hpDelta": 10, "bpDelta": 14, "hrDelta": -6, "scoreBonus": 10, "speaker": "nurse", "mood": "happy", "log": "Bù dịch sớm ngăn diễn tiến sốc nhiễm khuẩn mật!" },
+        "analgesia_iv": { "hpDelta": 6, "hrDelta": -5, "scoreBonus": 6, "speaker": "patient", "mood": "calm", "log": "Đỡ tức HSP và bớt run rét phần nào." },
+        "broad_antibiotics_ppi": { "hpDelta": 9, "scoreBonus": 14, "speaker": "senior", "mood": "happy", "log": "QUÁ CHUẨN! Kháng sinh phổ rộng sớm trong giờ đầu là sống còn trong viêm đường mật!" },
+        "endoscopy": { "hpDelta": -12, "bpDelta": -8, "scoreBonus": -14, "type": "danger", "speaker": "nurse", "mood": "alert", "log": "Nội soi dạ dày thường không lấy được sỏi OMC — cần ERCP!" },
+        "vasopressor_early": { "bpDelta": 16, "hrDelta": 6, "scoreBonus": -10, "delayedHp": -12, "delayedBp": -14, "delayedLog": "Dùng vận mạch khi chưa bù đủ dịch làm nặng giảm tưới máu tạng!", "speaker": "nurse", "mood": "alert", "log": "HA tăng giả tạo nhưng vẫn thiếu dịch!" }
+      },
+      "familyConsent": {
+        "ICU": { "question": "'Không mổ bụng mà luồn ống qua miệng (ERCP) có lấy hết sỏi mật đang nghẹt không bác sĩ?'", "options": [{ "label": "Giải thích hồi sức ICU + KS sớm + ERCP giải áp cứu mạng trước, cắt túi mật tính sau khi hết nhiễm trùng.", "score": 8, "rep": 6, "min": 2, "reply": "Dạ hiểu rồi bác sĩ, an toàn cho ba là trên hết — con ký liền!", "mood": "relieved" }, { "label": "'Cách này làm lẹ hơn thôi.'", "score": -5, "rep": -8, "min": 3, "reply": "Người nhà chưa thật sự yên tâm.", "mood": "worried" }, { "label": "Quát: 'Cứ ký nhanh đi sốt cao tới nơi rồi!'", "score": -12, "rep": -16, "min": 5, "reply": "Không khí căng thẳng mất 5 phút.", "mood": "angry" }] },
+        "OR": { "question": "'Ủa sao mắt ba vàng khè sốt cao mà đẩy mổ bụng luôn vậy bác?'", "options": [{ "label": "Giải thích muốn mở bụng giải áp.", "score": -6, "rep": -8, "min": 3, "reply": "Người nhà lo vì nghe mổ mở rất nặng.", "mood": "worried" }, { "label": "Giục ký nhanh.", "score": -12, "rep": -14, "min": 5, "reply": "Gia đình hoang mang.", "mood": "angry" }, { "label": "Bảo để cắt túi mật luôn.", "score": -14, "rep": -16, "min": 5, "reply": "Tỷ lệ biến chứng rất cao!", "mood": "angry" }] }
+      },
+      "stage5": {
+        "icuScenario": { "findingTitle": "Tại ICU & Phòng Nội soi mật tụy: Sẵn sàng giải áp!", "findingDesc": "Huyết động tạm ổn nhờ dịch và KS phổ rộng. Chốt chiến lược giải áp đường mật.", "visual": "icu_ercp", "mismatch": false, "options": [{ "id": "ercp_drain", "name": "Dẫn lưu đường mật qua ERCP (lấy sỏi/đặt stent) + Tiếp tục KS TM", "desc": "Tiêu chuẩn vàng ít xâm lấn hạ áp lực đường mật.", "scoreDelta": 18, "type": "win", "reaction": "BS. Nội soi: 'Mủ trào ra ngay sau đặt stent, hết nghẽn rồi! Sáng mai hết sốt đẹp!'" }, { "id": "wait_afebrile", "name": "Đợi hết hẳn sốt 3–5 ngày mới giải áp", "desc": "Nhiễm khuẩn không thể tự lui khi tắc nghẽn còn kẹt!", "scoreDelta": -18, "type": "warn", "reaction": "Sốc nhiễm khuẩn mật bùng phát lại!" }, { "id": "stop_abx", "name": "Ngưng kháng sinh sớm sau khi đặt stent", "desc": "Không kiểm soát đủ nhiễm khuẩn máu.", "scoreDelta": -24, "type": "lose", "reaction": "Tái sốc nhiễm khuẩn!" }] },
+        "orScenario": { "findingTitle": "TRONG PHÒNG MỔ: Rủi ro cực lớn khi mở bụng lúc đang sốc mật!", "findingDesc": "OMC giãn đầy mủ đặc, bệnh nhân đang sốt cao – huyết động chao đảo!", "visual": "or_cholecystitis", "mismatch": true, "options": [{ "id": "open_kehr", "name": "Chỉ mở OMC lấy sỏi + dẫn lưu Kehr tối thiểu cứu nguy", "desc": "Tình thế bắt buộc nếu cơ sở không có ERCP.", "scoreDelta": -4, "type": "warn", "reaction": "BS. Hùng: 'Không có ERCP mới mổ mở thế này nha, có ERCP là né được rồi!'" }, { "id": "simple_chole", "name": "Cắt túi mật đơn thuần bỏ mặc sỏi kẹt OMC", "desc": "Không giải áp được nguồn nhiễm khuẩn đường mật!", "scoreDelta": -28, "type": "lose", "reaction": "Bệnh nhân sốc không hồi phục sau mổ!" }] }
+      },
+      "dispositionFeedback": { "conservative_icu": "Rất chuẩn! Hồi sức ICU + kháng sinh phổ rộng sớm + dẫn lưu đường mật qua ERCP tránh được cuộc mở bụng rủi ro cao.", "emergency_surgery": "Không tối ưu khi có ERCP — mở bụng cấp cứu lúc đang nhiễm khuẩn đường mật nặng làm tăng mạnh tỷ lệ tử vong." },
+      "debriefPearls": ["Tam chứng Charcot: Đau HSP + Sốt cao rét run + Vàng da/tiểu sẫm (thêm tụt HA + lú lẫn = Ngũ chứng Reynolds).", "Phân biệt với viêm túi mật cấp bằng Bilirubin trực tiếp/ALP tăng cao, vàng da và giãn OMC trên siêu âm/CT.", "Cấp cứu đường mật ưu tiên KS sớm + hồi sức + dẫn lưu mật qua ERCP (không cắt túi mật mù quáng)."]
+    },
+    {
+      "id": "case_08",
+      "codeLabel": "Ca #H",
+      "patientName": "Ông Sơn",
+      "familyName": "Con trai ông Sơn",
+      "patientAge": 69,
+      "trueDiagnosisId": "ruptured_aaa",
+      "trueDiagnosis": "Phình động mạch chủ bụng vỡ",
+      "correctDisposition": "emergency_surgery",
+      "orMinBP": 70,
+      "allowPendingCoag": true,
+      "ecgPattern": "sinus_tach",
+      "initialState": { "hp": 66, "systolicBP": 78, "diastolicBP": 50, "heartRate": 126, "spo2": 94, "temp": "36.6°C", "maxTurns": 7, "presentingComplaint": "Nam, 69 tuổi. Đau bụng đột ngột như xé rách lan sau lưng 1 giờ nay, choáng váng ngất thoáng qua, da tái lạnh!" },
+      "stageIntros": {
+        "stage1": { "speaker": "nurse", "mood": "alert", "text": "BÁO ĐỘNG ĐỎ! Ông Sơn 69 tuổi da tái lạnh, mạch 126, HA tụt còn 78/50! Gắn Oxy + rút máu ngay — coi chừng đừng bơm dịch quá mạnh!" },
+        "stage2": { "speaker": "patient", "mood": "shock", "text": "Đau… đau xé sau lưng quá… hoa mắt rồi bác ơi…" },
+        "stage3": { "speaker": "nurse", "mood": "alert", "text": "ĐẶT ĐẦU DÒ POCUS TẠI GIƯỜNG NGAY! TUYỆT ĐỐI coi chừng đẩy đi chụp CT lúc HA < 90!" },
+        "stage4": { "speaker": "senior", "mood": "strict", "text": "ĐMC vỡ mà còn sống tới đây thì HẠ HUYẾT ÁP CHO PHÉP (70–90 mmHg) và rút máu đẩy thẳng lên mổ, đừng chờ kết quả đông máu!" }
+      },
+      "turnIntents": [
+        { "label": "Máu rò sau phúc mạc (-8 SH, -4 HA)", "hpDelta": -8, "bpDelta": -4, "hrDelta": 4 },
+        { "label": "Tụt tưới máu não – thận (-10 SH, -5 HA)", "hpDelta": -10, "bpDelta": -5, "hrDelta": 5 },
+        { "label": "Khối máu tụ căng sắp bung (-12 SH, -6 HA)", "hpDelta": -12, "bpDelta": -6, "hrDelta": 5 },
+        { "label": "Sốc mất máu nặng (-14 SH, -7 HA)", "hpDelta": -14, "bpDelta": -7, "hrDelta": 6 },
+        { "label": "Vỡ tự do vào ổ phúc mạc đe dọa (-17 SH, -9 HA)", "hpDelta": -17, "bpDelta": -9, "hrDelta": 6 },
+        { "label": "Ngừng tim do mất máu đe dọa (-20 SH, -10 HA)", "hpDelta": -20, "bpDelta": -10, "hrDelta": 6 },
+        { "label": "Lượt cuối! Không mổ ngay là tử vong!", "hpDelta": -24, "bpDelta": -12, "hrDelta": 6 }
+      ],
+      "clueReveals": {
+        "head_history": "Đau như xé rách vùng bụng – thắt lưng đột ngột 1 giờ trước, kèm tiền ngất thoáng qua.",
+        "family_secret": "'Ba hút thuốc lá hơn 40 năm, tăng HA bỏ thuốc lâu rồi; năm ngoái khám bảo phình mạch máu bụng mà ngại không tái khám!'",
+        "heart_pulse": "Nhịp xoang nhanh 126 l/p, mạch đùi hai bên đập yếu, chi lạnh vã mồ hôi.",
+        "epigastrium": "Sờ thấy KHỐI ĐẬP THEO NHỊP MẠCH rất rõ vùng trên rốn lệch trái, ấn rất đau!",
+        "abdomen_general": "Bụng hơi chướng căng, khối đập rõ quanh rốn, mất mạch chân nhẹ — NGHI AAA VỠ!",
+        "back_flank": "Đau xé rách dữ dội lan ra sau lưng và hông trái (dễ nhầm sỏi thận!).",
+        "ng_tube": "Không ưu tiên đặt sonde dạ dày lúc này (tốn thời gian vàng!).",
+        "pocus": "Động mạch chủ bụng phình KHỔNG LỒ 7,4 cm, rách thành trái kèm tụ máu sau phúc mạc!",
+        "lactate_abg": "pH 7.24 | HCO₃⁻ 15 | Lactate 5.8 mmol/L (sốc mất máu nặng!).",
+        "lipase_labs": "Hct 29% (MẤT MÁU CẤP!) | WBC 12.8 G/L | Lipase 40 U/L (BT).",
+        "coag_type": "O Rh(-) (đã kích hoạt quy trình truyền máu khẩn!) | INR 1.30 | TC 140 G/L.",
+        "xray_upright": "Không liềm hơi; không nên trì hoãn chụp phim đứng khi sốc mất máu!",
+        "cta_abdomen": "Túi phình ĐMC bụng dưới thận 7,4 cm vỡ kèm máu tụ lớn sau phúc mạc trái."
+      },
+      "reportData": {
+        "heart_pulse": { "title": "ECG 12 chuyển đạo — Nhịp nhanh xoang", "visual": "ecg_sinus", "summary": "Nhịp xoang nhanh ~126 l/p phản ứng sốc mất máu." },
+        "pocus": { "title": "Siêu âm POCUS tại giường — ĐMC bụng", "visual": "pocus_aaa", "summary": "ĐMC bụng giãn 7,4 cm kèm huyết khối bám thành và tụ máu sau phúc mạc trái — CHẨN ĐOÁN XÁC ĐỊNH!" },
+        "xray_upright": { "title": "X-quang ngực – bụng", "visual": "xray_nonspecific", "summary": "Không liềm hơi; làm mất giờ vàng trong vỡ AAA." },
+        "cta_abdomen": { "title": "CTA bụng có cản quang", "visual": "ct_aaa", "summary": "Phình ĐMC bụng dưới thận 7,4 cm vỡ + máu tụ sau phúc mạc (chỉ chụp nếu huyết động ổn!)." },
+        "lactate_abg": { "title": "Khí máu động mạch & Lactate", "visual": "lab_table", "rows": [{ "name": "pH", "val": "7.24", "ref": "7.35–7.45", "flag": "L" }, { "name": "HCO₃⁻", "val": "15", "ref": "22–26", "flag": "L" }, { "name": "Lactate", "val": "5.8 mmol/L", "ref": "0.5–2.0", "flag": "H" }] },
+        "lipase_labs": { "title": "Hóa sinh & Công thức máu", "visual": "lab_table", "rows": [{ "name": "Hct", "val": "29%", "ref": "40–50%", "flag": "L" }, { "name": "WBC", "val": "12.8 G/L", "ref": "4–10", "flag": "H" }, { "name": "Lipase", "val": "40 U/L", "ref": "< 60", "flag": "" }] },
+        "coag_type": { "title": "Đông máu & Nhóm máu", "visual": "lab_table", "rows": [{ "name": "ABO/Rh", "val": "O (-)", "ref": "Báo ngân hàng máu!", "flag": "H" }, { "name": "INR", "val": "1.30", "ref": "0.8–1.2", "flag": "H" }, { "name": "Tiểu cầu", "val": "140 G/L", "ref": "150–450", "flag": "L" }] }
+      },
+      "tagReactions": {
+        "oxy_monitor": { "hpDelta": 5, "spo2Delta": 4, "scoreBonus": 6, "speaker": "nurse", "mood": "happy", "log": "Đã gắn monitor & thở oxy (SpO₂ lên 98%)." },
+        "ng_tube": { "hpDelta": -4, "scoreBonus": -6, "type": "warn", "speaker": "nurse", "mood": "alert", "log": "Đốt giờ vàng! Đặt sonde dạ dày dễ kích thích tăng HA làm bung khối máu tụ!" },
+        "resuscitation_fluid": { "hpDelta": 5, "bpDelta": 8, "hrDelta": -4, "scoreBonus": 6, "speaker": "nurse", "mood": "normal", "log": "Bù dịch thận trọng theo chiến lược HẠ HUYẾT ÁP CHO PHÉP (đích 70–90 mmHg) — tránh bơm quá tay làm vỡ lại cục máu đông!" },
+        "analgesia_iv": { "hpDelta": 5, "hrDelta": -6, "scoreBonus": 6, "speaker": "patient", "mood": "calm", "log": "Giảm đau chuẩn giúp hạ phản xạ tăng áp đột ngột!" },
+        "broad_antibiotics_ppi": { "hpDelta": 0, "scoreBonus": -3, "type": "warn", "speaker": "senior", "mood": "strict", "log": "Không phải thủng/nhiễm khuẩn — lo kiểm soát chảy máu ngay đi!" },
+        "endoscopy": { "hpDelta": -28, "bpDelta": -16, "hrDelta": 14, "scoreBonus": -26, "type": "danger", "speaker": "nurse", "mood": "alert", "log": "THẢM HỌA! Đốt giờ vàng nội soi trên ca vỡ động mạch chủ bụng!" },
+        "vasopressor_early": { "bpDelta": 22, "hrDelta": 10, "scoreBonus": -16, "delayedHp": -18, "delayedBp": -22, "delayedLog": "Tăng vọt huyết áp làm BUNG KHỐI MÁU TỤ SAU PHÚC MẠC!", "speaker": "nurse", "mood": "alert", "log": "Nguy hiểm! Tăng áp đột ngột trên túi phình đang vỡ!" }
+      },
+      "familyConsent": {
+        "OR": { "question": "'Ba tôi sốc nặng vậy mổ lên có giữ nổi mạng không bác sĩ?!'", "options": [{ "label": "Giải thích thẳng thắn cực kỳ nguy kịch nhưng mổ/can thiệp ngay là cơ hội sống duy nhất.", "score": 8, "rep": 6, "min": 1, "reply": "Dạ vậy còn nước còn tát, xin bác sĩ mổ ngay giùm ba em!", "mood": "relieved" }, { "label": "Nói trấn an sai sự thật: 'Ca này nhẹ thôi!'", "score": -8, "rep": -10, "min": 2, "reply": "AAA vỡ có tỷ lệ tử vong rất cao — không được nói nhẹ!", "mood": "worried" }, { "label": "Ấp úng mất 5 phút mới trả lời.", "score": -14, "rep": -14, "min": 5, "reply": "Mất 5 phút vàng quý giá ngay trước cửa phòng mổ!", "mood": "angry" }] },
+        "ICU": { "question": "'Vỡ mạch máu lớn mà chỉ nằm hồi sức không mổ hả bác sĩ?!'", "options": [{ "label": "Vẫn giữ nằm ICU truyền dịch.", "score": -16, "rep": -18, "min": 3, "reply": "Chảy máu không thể cầm bằng thuốc!", "mood": "angry" }, { "label": "Chờ chụp CT lại.", "score": -14, "rep": -16, "min": 4, "reply": "Tụt áp nặng ngay trên đường!", "mood": "angry" }, { "label": "Thúc ký nhanh.", "score": -16, "rep": -18, "min": 4, "reply": "Quyết định chí mạng!", "mood": "angry" }] }
+      },
+      "stage5": {
+        "orScenario": { "findingTitle": "Phòng mổ khẩn: Khối máu tụ lớn sau phúc mạc trái", "findingDesc": "Đã dự trù máu khẩn. Bước tối quan trọng trước khi rạch mở khối máu tụ!", "visual": "or_aaa", "mismatch": false, "options": [{ "id": "prox_control", "name": "Kiểm soát/kẹp nhanh đầu trên ĐMC bụng trước rồi mới mở túi phình ghép ống mạch (hoặc EVAR cấp cứu)", "desc": "Nguyên tắc sống còn của phẫu thuật mạch máu.", "scoreDelta": 18, "type": "win", "reaction": "BS. Hùng thở phào: 'Kẹp gọn cổ phình trước khi mở máu tụ — ca này còn sống rồi!'" }, { "id": "open_hematoma_first", "name": "Rạch thẳng vào khối máu tụ trước rồi tìm chỗ chảy", "desc": "Mất hiệu ứng chèn ép tự nhiên → máu phun xối xả!", "scoreDelta": -26, "type": "lose", "reaction": "Mất kiểm soát chảy máu ngay trên bàn mổ!" }, { "id": "wait_ct", "name": "Chờ chụp lại CTA cho nét rồi mới rạch da", "desc": "Đốt giờ vàng tử vong!", "scoreDelta": -22, "type": "lose", "reaction": "Ngừng tim do sốc mất máu!" }] },
+        "icuScenario": { "findingTitle": "ICU: Vỡ tự do vào ổ phúc mạc!", "findingDesc": "Bụng căng vồng đột ngột, huyết áp không đo được — tử vong không thể tránh nếu không kẹp ĐMC!", "visual": "icu_deteriorate", "mismatch": true, "options": [{ "id": "code_red_or", "name": "Chạy nước rút vào phòng mổ kẹp ĐMC tức thì", "desc": "Hy vọng mong manh nhất.", "scoreDelta": -8, "type": "warn", "reaction": "Tiên lượng cực xấu vì đã vỡ tự do." }, { "id": "transfuse_only", "name": "Tiếp tục truyền máu nằm ICU", "desc": "Không cầm được lỗ vỡ mạch lớn.", "scoreDelta": -28, "type": "lose", "reaction": "Ngừng tuần hoàn không hồi phục!" }] }
+      },
+      "dispositionFeedback": { "emergency_surgery": "Xuất sắc! POCUS tại giường thấy AAA vỡ + huyết động không ổn = mổ/EVAR cấp cứu ngay với hạ huyết áp cho phép!", "conservative_icu": "SAI LẦM CHÍ MẠNG! Vỡ động mạch chủ bụng không thể cầm máu bằng điều trị bảo tồn." },
+      "debriefPearls": ["Tam chứng kinh điển: Đau bụng/lưng xé rách + Tụt huyết áp/ngất + Khối đập theo nhịp mạch ở bụng (nam lớn tuổi hút thuốc).", "Siêu âm POCUS tại giường là chìa khóa vàng — KHÔNG đẩy ca sốc vỡ AAA đi chụp CT!", "Chiến lược hạ huyết áp cho phép (đích HATT ~70–90 mmHg), rút máu gửi sẵn đẩy thẳng mổ, kẹp đầu gần ĐMC trước khi mở khối máu tụ."]
     }
   ]
 }
