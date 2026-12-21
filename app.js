@@ -903,7 +903,7 @@
     $("char-right").innerHTML = `${characterSVG(rightChar.id, rightChar.mood)}<div class="char-name">${esc(rightChar.name)}</div><div class="char-role">${esc(rightChar.role)}</div>`;
 
     // Speech Bubble
-    const spMap = { nurse: "ĐD. Lan", patient: c.patientName, family: "Cô Hạnh", senior: "BS. Hùng" };
+    const spMap = { nurse: "ĐD. Lan", patient: c.patientName, family: c.familyName || "Cô Hạnh", senior: "BS. Hùng" };
     $("speaker-tag").textContent = spMap[state.speaker] || "Monitor";
     $("speech-text").textContent = state.speech;
 
