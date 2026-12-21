@@ -155,6 +155,11 @@
         ? `<path d="M84,175 Q128,136 170,174 Q128,150 84,175 Z" fill="#020617" stroke="#f8fafc" stroke-width="1.2"/>
            <line x1="60" y1="118" x2="108" y2="152" stroke="#facc15" stroke-width="2.2" marker-end="url(#arr)"/>
            <text x="16" y="112" font-size="11" fill="#fde047" font-weight="700">Liềm hơi!</text>`
+        : visualType === "xray_air_fluid"
+        ? `<rect x="92" y="148" width="66" height="32" rx="12" fill="#0f172a" stroke="#94a3b8"/><line x1="94" y1="164" x2="156" y2="164" stroke="#facc15" stroke-width="2"/>
+           <rect x="172" y="176" width="76" height="34" rx="12" fill="#0f172a" stroke="#94a3b8"/><line x1="174" y1="194" x2="246" y2="194" stroke="#facc15" stroke-width="2"/>
+           <rect x="114" y="204" width="68" height="28" rx="10" fill="#0f172a" stroke="#94a3b8"/><line x1="116" y1="219" x2="180" y2="219" stroke="#facc15" stroke-width="2"/>
+           <text x="98" y="136" font-size="11" fill="#fde047" font-weight="700">Mức nước – hơi xếp bậc thang</text>`
         : visualType === "xray_sentinel"
         ? `<ellipse cx="212" cy="214" rx="28" ry="12" fill="#0f172a" stroke="#94a3b8" stroke-dasharray="4,3"/>
            <ellipse cx="236" cy="232" rx="22" ry="10" fill="#0f172a" stroke="#94a3b8" stroke-dasharray="4,3"/>
@@ -170,65 +175,56 @@
         <path d="M168,120 Q208,118 214,174 Q180,184 166,172 Z" fill="#94a3b8" opacity="0.78"/>
         <path d="M74,186 Q128,154 176,184 L176,258 L74,258 Z" fill="#475569" opacity="0.88"/>
         <path d="M184,192 Q232,166 286,196 L286,258 L184,258 Z" fill="#334155" opacity="0.88"/>
-        <text x="12" y="20" font-size="11" fill="#94a3b8" font-weight="700">R</text>
-        <text x="340" y="20" font-size="11" fill="#94a3b8" font-weight="700">L</text>
+        <text x="12" y="20" font-size="11" fill="#94a3b8" font-weight="700">R</text><text x="340" y="20" font-size="11" fill="#94a3b8" font-weight="700">L</text>
         ${feature}
       </svg>`;
     }
 
     if (visualType.startsWith("pocus_")) {
-      const inner = visualType === "pocus_free_fluid"
-        ? `<path d="M115,105 Q180,86 245,108 Q180,124 115,105 Z" fill="#000" stroke="#7dd3fc" stroke-width="1"/>
-           <text x="130" y="138" font-size="11" fill="#fde047" font-weight="700">Dải dịch tự do + bóng sáng</text>`
-        : visualType === "pocus_gallstones"
-        ? `<ellipse cx="180" cy="126" rx="48" ry="26" fill="#020617" stroke="#64748b"/>
-           <circle cx="165" cy="134" r="8" fill="#f8fafc"/><rect x="157" y="142" width="16" height="58" fill="#000" opacity="0.8"/>
-           <circle cx="192" cy="136" r="6" fill="#e2e8f0"/><rect x="186" y="142" width="12" height="58" fill="#000" opacity="0.8"/>
-           <text x="126" y="88" font-size="11" fill="#fde047" font-weight="700">Sỏi túi mật + bóng lưng</text>`
-        : `<ellipse cx="145" cy="126" rx="34" ry="24" fill="#020617" stroke="#94a3b8"/>
-           <ellipse cx="215" cy="132" rx="36" ry="25" fill="#020617" stroke="#94a3b8"/>
-           <text x="116" y="88" font-size="11" fill="#fde047" font-weight="700">Quai ruột giãn ứ dịch</text>`;
+      const inner = {
+        pocus_free_fluid: `<path d="M115,105 Q180,86 245,108 Q180,124 115,105 Z" fill="#000" stroke="#7dd3fc"/><text x="116" y="142" font-size="11" fill="#fde047" font-weight="700">Dải dịch tự do + xảo ảnh khí</text>`,
+        pocus_gallstones: `<ellipse cx="180" cy="126" rx="48" ry="26" fill="#020617" stroke="#64748b"/><circle cx="165" cy="134" r="8" fill="#f8fafc"/><rect x="157" y="142" width="16" height="54" fill="#000" opacity="0.82"/><circle cx="192" cy="136" r="6" fill="#e2e8f0"/><rect x="186" y="142" width="12" height="54" fill="#000" opacity="0.82"/><text x="122" y="88" font-size="11" fill="#fde047" font-weight="700">Sỏi túi mật + bóng lưng</text>`,
+        pocus_bowel: `<ellipse cx="145" cy="128" rx="34" ry="24" fill="#020617" stroke="#94a3b8"/><ellipse cx="215" cy="132" rx="36" ry="25" fill="#020617" stroke="#94a3b8"/><text x="114" y="88" font-size="11" fill="#fde047" font-weight="700">Quai ruột giãn ứ dịch</text>`,
+        pocus_appendicitis: `<circle cx="180" cy="126" r="34" fill="#334155" stroke="#94a3b8" stroke-width="4"/><circle cx="180" cy="126" r="20" fill="#020617"/><circle cx="180" cy="126" r="8" fill="#f8fafc"/><rect x="172" y="134" width="16" height="62" fill="#000" opacity="0.85"/><text x="96" y="76" font-size="11" fill="#fde047" font-weight="700">Hình bia > 6mm + sỏi phân</text>`,
+        pocus_cholecystitis: `<ellipse cx="180" cy="126" rx="58" ry="32" fill="#020617" stroke="#f8fafc" stroke-width="6"/><ellipse cx="180" cy="126" rx="58" ry="32" fill="none" stroke="#38bdf8" stroke-width="1.5" stroke-dasharray="5,3"/><circle cx="136" cy="126" r="9" fill="#f8fafc"/><rect x="128" y="135" width="16" height="58" fill="#000" opacity="0.82"/><text x="90" y="78" font-size="11" fill="#fde047" font-weight="700">Thành dày > 4mm + sỏi kẹt cổ</text>`,
+        pocus_cbd_dilated: `<path d="M95,112 Q180,96 265,112" fill="none" stroke="#020617" stroke-width="24"/><path d="M95,112 Q180,96 265,112" fill="none" stroke="#7dd3fc" stroke-width="1" stroke-dasharray="3,3"/><circle cx="222" cy="108" r="9" fill="#f8fafc"/><rect x="214" y="117" width="16" height="72" fill="#000" opacity="0.84"/><text x="96" y="78" font-size="11" fill="#fde047" font-weight="700">Giãn OMC 14mm + sỏi đoạn cuối</text>`,
+        pocus_aaa: `<circle cx="180" cy="126" r="46" fill="#020617" stroke="#f87171" stroke-width="4"/><path d="M138,126 A42,42 0 0,0 222,126 L202,126 A22,22 0 0,1 158,126 Z" fill="#475569"/><path d="M224,110 Q254,132 232,168" fill="none" stroke="#ef4444" stroke-width="6" opacity="0.7"/><text x="96" y="66" font-size="11" fill="#fca5a5" font-weight="700">Phình ĐMC bụng 7,4 cm vỡ!</text>`
+      }[visualType] || "";
       return `<svg viewBox="0 0 360 220"><rect width="360" height="220" fill="#05080c"/><path d="M180,18 L328,196 Q180,220 32,196 Z" fill="#1f2937" stroke="#475569"/>${inner}</svg>`;
     }
 
     if (visualType.startsWith("ct_")) {
-      const detail = visualType === "ct_perforation"
-        ? `<ellipse cx="168" cy="58" rx="28" ry="12" fill="#000" stroke="#facc15" stroke-width="1.5"/>
-           <circle cx="122" cy="70" r="8" fill="#000" stroke="#facc15" stroke-width="1.2"/>
-           <text x="108" y="40" font-size="11" fill="#fde047" font-weight="700">Khí tự do trước gan & D1</text>`
-        : visualType === "ct_pancreatitis"
-        ? `<path d="M126,120 Q180,96 236,122 Q220,148 180,142 Q140,152 126,120 Z" fill="#94a3b8" stroke="#facc15" stroke-width="1.5"/>
-           <ellipse cx="204" cy="128" rx="14" ry="9" fill="#334155"/>
-           <text x="118" y="84" font-size="11" fill="#fde047" font-weight="700">Tụy phù nề + thâm nhiễm mỡ</text>`
-        : `<circle cx="176" cy="166" r="12" fill="#f8fafc"/>
-           <circle cx="176" cy="138" r="9" fill="#334155" stroke="#ef4444" stroke-width="2"/>
-           <circle cx="176" cy="138" r="5" fill="#0f172a"/>
-           <text x="114" y="114" font-size="11" fill="#f87171" font-weight="700">Khuyết thuốc tắc SMA!</text>`;
-      return `<svg viewBox="0 0 360 230">
-        <rect width="360" height="230" fill="#090c10"/>
-        <ellipse cx="180" cy="122" rx="126" ry="86" fill="#1e293b" stroke="#64748b" stroke-width="3"/>
-        <ellipse cx="180" cy="186" rx="16" ry="18" fill="#cbd5e1"/>
-        <path d="M74,120 Q78,68 148,74 L142,146 Q92,162 74,120 Z" fill="#64748b"/>
-        <ellipse cx="250" cy="128" rx="34" ry="26" fill="#475569"/>
-        ${detail}
-      </svg>`;
+      const detail = {
+        ct_perforation: `<ellipse cx="168" cy="58" rx="28" ry="12" fill="#000" stroke="#facc15" stroke-width="1.5"/><circle cx="122" cy="70" r="8" fill="#000" stroke="#facc15" stroke-width="1.2"/><text x="108" y="40" font-size="11" fill="#fde047" font-weight="700">Khí tự do trước gan & D1</text>`,
+        ct_pancreatitis: `<path d="M126,120 Q180,96 236,122 Q220,148 180,142 Q140,152 126,120 Z" fill="#94a3b8" stroke="#facc15" stroke-width="1.5"/><ellipse cx="204" cy="128" rx="14" ry="9" fill="#334155"/><text x="114" y="84" font-size="11" fill="#fde047" font-weight="700">Tụy phù nề + thâm nhiễm mỡ</text>`,
+        ct_thrombus: `<circle cx="176" cy="166" r="12" fill="#f8fafc"/><circle cx="176" cy="138" r="9" fill="#334155" stroke="#ef4444" stroke-width="2"/><circle cx="176" cy="138" r="5" fill="#0f172a"/><text x="114" y="114" font-size="11" fill="#f87171" font-weight="700">Khuyết thuốc tắc SMA!</text>`,
+        ct_appendicitis: `<ellipse cx="118" cy="148" rx="24" ry="16" fill="#0f172a" stroke="#facc15" stroke-width="2.5"/><circle cx="122" cy="148" r="7" fill="#f8fafc"/><circle cx="118" cy="148" r="32" fill="none" stroke="#94a3b8" stroke-dasharray="3,3"/><text x="72" y="106" font-size="11" fill="#fde047" font-weight="700">Ruột thừa giãn 10mm + sỏi phân</text>`,
+        ct_obstruction: `<ellipse cx="132" cy="118" rx="34" ry="20" fill="#0f172a" stroke="#cbd5e1" stroke-width="2"/><ellipse cx="212" cy="118" rx="32" ry="20" fill="#0f172a" stroke="#cbd5e1" stroke-width="2"/><line x1="168" y1="126" x2="180" y2="152" stroke="#facc15" stroke-width="2.5"/><ellipse cx="192" cy="162" rx="12" ry="7" fill="#334155" stroke="#64748b"/><text x="90" y="84" font-size="11" fill="#fde047" font-weight="700">Điểm chuyển tiếp · Thành đều</text>`,
+        ct_cholecystitis: `<ellipse cx="116" cy="126" rx="30" ry="20" fill="#0f172a" stroke="#f8fafc" stroke-width="4"/><ellipse cx="116" cy="126" rx="38" ry="26" fill="none" stroke="#facc15" stroke-dasharray="4,3"/><circle cx="134" cy="126" r="6" fill="#e2e8f0"/><text x="64" y="84" font-size="11" fill="#fde047" font-weight="700">Túi mật căng, dày thành, thâm nhiễm</text>`,
+        ct_cholangitis: `<circle cx="152" cy="116" r="14" fill="#0f172a" stroke="#7dd3fc" stroke-width="2"/><circle cx="152" cy="116" r="6" fill="#f8fafc"/><path d="M98,92 L126,108 M112,86 L138,104" stroke="#0f172a" stroke-width="5"/><text x="86" y="72" font-size="11" fill="#fde047" font-weight="700">Giãn đường mật + sỏi OMC</text>`,
+        ct_aaa: `<circle cx="180" cy="148" r="36" fill="#cbd5e1" stroke="#ef4444" stroke-width="3"/><circle cx="176" cy="148" r="18" fill="#f8fafc"/><path d="M214,132 Q272,140 258,188 Q216,192 204,174 Z" fill="#7f1d1d" opacity="0.82"/><text x="82" y="96" font-size="11" fill="#fca5a5" font-weight="700">Phình ĐMC 7,4cm + máu tụ SPM</text>`
+      }[visualType] || "";
+      return `<svg viewBox="0 0 360 230"><rect width="360" height="230" fill="#090c10"/><ellipse cx="180" cy="122" rx="126" ry="86" fill="#1e293b" stroke="#64748b" stroke-width="3"/><ellipse cx="180" cy="186" rx="16" ry="18" fill="#cbd5e1"/><path d="M74,120 Q78,68 148,74 L142,146 Q92,162 74,120 Z" fill="#64748b"/><ellipse cx="250" cy="128" rx="34" ry="26" fill="#475569"/>${detail}</svg>`;
     }
 
     if (visualType.startsWith("or_") || visualType.startsWith("icu_")) {
-      const mid = visualType === "or_perforation"
-        ? `<ellipse cx="140" cy="96" rx="54" ry="30" fill="#d97757" stroke="#7c2d12" stroke-width="2"/><circle cx="136" cy="95" r="9" fill="#1c1917" stroke="#facc15" stroke-width="2"/><text x="72" y="142" font-size="11" fill="#fde047" font-weight="700">Lỗ thủng D1 (~1,5 cm)</text>`
-        : visualType === "or_pancreatitis"
-        ? `<path d="M78,94 Q140,66 202,94 Q188,122 140,118 Q92,122 78,94 Z" fill="#b45309" stroke="#fca5a5" stroke-width="2"/><circle cx="112" cy="98" r="5" fill="#fef08a"/><circle cx="164" cy="92" r="6" fill="#fef08a"/><text x="58" y="142" font-size="11" fill="#fca5a5" font-weight="700">Tụy phù nề · KHÔNG THỦNG!</text>`
-        : visualType === "or_ischemia"
-        ? `<path d="M72,96 Q104,68 136,96 Q168,124 200,96" fill="none" stroke="#6b21a8" stroke-width="22" stroke-linecap="round"/><path d="M84,116 Q116,92 148,116 Q180,140 206,112" fill="none" stroke="#581c87" stroke-width="18" stroke-linecap="round"/><text x="64" y="148" font-size="11" fill="#d8b4fe" font-weight="700">Ruột non tím thiếu máu!</text>`
-        : visualType === "icu_stable"
-        ? `<rect x="40" y="54" width="200" height="72" rx="10" fill="#064e3b" stroke="#34d399"/><polyline fill="none" stroke="#34d399" stroke-width="2.5" points="48,90 76,90 84,68 92,110 100,90 128,90 136,68 144,110 152,90 180,90 188,68 196,110 204,90 232,90"/><text x="72" y="146" font-size="11" fill="#6ee7b7" font-weight="700">ICU — Sinh hiệu ổn định dần</text>`
-        : `<rect x="40" y="54" width="200" height="72" rx="10" fill="#450a0a" stroke="#f87171"/><polyline fill="none" stroke="#f87171" stroke-width="2.5" points="48,90 66,64 78,114 90,90 106,62 118,116 130,90 148,60 160,118 172,90 190,62 202,116 232,90"/><text x="66" y="146" font-size="11" fill="#fca5a5" font-weight="700">BÁO ĐỘNG — Sốc tiến triển!</text>`;
+      const mid = {
+        or_perforation: `<ellipse cx="140" cy="96" rx="54" ry="30" fill="#d97757" stroke="#7c2d12" stroke-width="2"/><circle cx="136" cy="95" r="9" fill="#1c1917" stroke="#facc15" stroke-width="2"/><text x="72" y="142" font-size="11" fill="#fde047" font-weight="700">Lỗ thủng D1 (~1,5 cm)</text>`,
+        or_pancreatitis: `<path d="M78,94 Q140,66 202,94 Q188,122 140,118 Q92,122 78,94 Z" fill="#b45309" stroke="#fca5a5" stroke-width="2"/><circle cx="112" cy="98" r="5" fill="#fef08a"/><circle cx="164" cy="92" r="6" fill="#fef08a"/><text x="58" y="142" font-size="11" fill="#fca5a5" font-weight="700">Tụy phù nề · KHÔNG THỦNG!</text>`,
+        or_ischemia: `<path d="M72,96 Q104,68 136,96 Q168,124 200,96" fill="none" stroke="#6b21a8" stroke-width="22" stroke-linecap="round"/><path d="M84,116 Q116,92 148,116 Q180,140 206,112" fill="none" stroke="#581c87" stroke-width="18" stroke-linecap="round"/><text x="64" y="148" font-size="11" fill="#d8b4fe" font-weight="700">Ruột non tím thiếu máu!</text>`,
+        or_appendicitis: `<ellipse cx="104" cy="92" rx="34" ry="24" fill="#d97757" stroke="#7c2d12"/><path d="M132,96 Q172,72 192,108" fill="none" stroke="#dc2626" stroke-width="15" stroke-linecap="round"/><circle cx="152" cy="88" r="5" fill="#fef08a"/><text x="56" y="142" font-size="11" fill="#fde047" font-weight="700">Ruột thừa viêm mủ, giả mạc</text>`,
+        or_obstruction: `<path d="M68,94 Q102,68 138,94 Q174,120 208,92" fill="none" stroke="#f97316" stroke-width="20" stroke-linecap="round"/><line x1="138" y1="62" x2="138" y2="122" stroke="#f8fafc" stroke-width="3"/><text x="52" y="144" font-size="11" fill="#fdba74" font-weight="700">Dây dính mảnh · Ruột vẫn hồng!</text>`,
+        or_cholecystitis: `<ellipse cx="140" cy="90" rx="44" ry="24" fill="#b91c1c" stroke="#fca5a5" stroke-width="2.5"/><path d="M98,94 L72,118 M100,82 L74,66" stroke="#fde047" stroke-width="4" stroke-linecap="round"/><text x="60" y="144" font-size="11" fill="#fde047" font-weight="700">Túi mật căng viêm · Tam giác Calot</text>`,
+        or_aaa: `<rect x="122" y="42" width="36" height="90" rx="18" fill="#991b1b" stroke="#fca5a5" stroke-width="2"/><ellipse cx="140" cy="88" rx="34" ry="28" fill="#dc2626" opacity="0.88" stroke="#facc15" stroke-width="2"/><line x1="100" y1="54" x2="180" y2="54" stroke="#e2e8f0" stroke-width="4"/><text x="66" y="146" font-size="11" fill="#fca5a5" font-weight="700">Kẹp đầu trên ĐMC · Máu tụ SPM</text>`,
+        icu_ercp: `<path d="M74,98 Q140,60 206,98" fill="none" stroke="#38bdf8" stroke-width="10"/><rect x="118" y="82" width="46" height="12" rx="4" fill="#facc15"/><text x="58" y="144" font-size="11" fill="#7dd3fc" font-weight="700">ERCP · Đặt stent giải áp mật</text>`,
+        icu_stable: `<rect x="40" y="54" width="200" height="72" rx="10" fill="#064e3b" stroke="#34d399"/><polyline fill="none" stroke="#34d399" stroke-width="2.5" points="48,90 76,90 84,68 92,110 100,90 128,90 136,68 144,110 152,90 180,90 188,68 196,110 204,90 232,90"/><text x="72" y="146" font-size="11" fill="#6ee7b7" font-weight="700">ICU — Sinh hiệu ổn định dần</text>`,
+        icu_deteriorate: `<rect x="40" y="54" width="200" height="72" rx="10" fill="#450a0a" stroke="#f87171"/><polyline fill="none" stroke="#f87171" stroke-width="2.5" points="48,90 66,64 78,114 90,90 106,62 118,116 130,90 148,60 160,118 172,90 190,62 202,116 232,90"/><text x="66" y="146" font-size="11" fill="#fca5a5" font-weight="700">BÁO ĐỘNG — Sốc tiến triển!</text>`
+      }[visualType] || "";
       return `<svg viewBox="0 0 280 165"><defs><radialGradient id="lamp" cx="50%" cy="0%" r="85%"><stop offset="0%" stop-color="#e0f2fe" stop-opacity="0.35"/><stop offset="100%" stop-color="#042f2e" stop-opacity="0"/></radialGradient></defs><rect width="280" height="165" fill="#062022"/><rect width="280" height="165" fill="url(#lamp)"/><rect x="34" y="34" width="212" height="96" rx="18" fill="#0f766e" opacity="0.45" stroke="#2dd4bf" stroke-dasharray="4,3"/>${mid}</svg>`;
     }
     return "";
   }
-
+  
   /* ================== BODY MAP SVG (STAGE 2) ================== */
   function bodyMapSVG() {
     const zones = data.bodyZones.map((z) => {
