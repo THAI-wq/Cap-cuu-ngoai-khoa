@@ -994,8 +994,8 @@
           <div class="center-title"><span>Chặng 4: Cổng tiền phẫu / Bàn giao ${isOR ? "Phòng mổ" : "ICU"}</span><span>${allReady ? "✔ Đủ chuẩn" : "⚠ Còn thiếu mục"}</span></div>
           <div class="gate-box">
             ${isOR ? `
-              <div class="gate-item ${bpOk ? "ok" : "fail"}"><span>1. Huyết áp tâm thu ≥ 90 mmHg</span><strong>${bpOk ? `${state.systolicBP} ✓` : `${state.systolicBP} ✗`}</strong></div>
-              <div class="gate-item ${coagOk ? "ok" : "fail"}"><span>2. Đông máu & Nhóm máu</span><strong>${coagOk ? "Đã có ✓" : "Chưa có ✗"}</strong></div>
+              <div class="gate-item ${bpOk ? "ok" : "fail"}"><span>1. Huyết áp tâm thu ≥ ${reqBP} mmHg ${c.orMinBP ? "(Hạ HA cho phép)" : ""}</span><strong>${bpOk ? `${state.systolicBP} ✓` : `${state.systolicBP} ✗`}</strong></div>
+              <div class="gate-item ${coagOk ? "ok" : "fail"}"><span>2. Đông máu & Nhóm máu ${c.allowPendingCoag ? "(Đã rút gửi sẵn)" : ""}</span><strong>${coagOk ? "Đạt ✓" : "Chưa ✗"}</strong></div>
               <div class="gate-item ${fluidOk ? "ok" : "fail"}"><span>3. Đã lập 2 đường truyền Ringer Lactate</span><strong>${fluidOk ? "Xong ✓" : "Chưa ✗"}</strong></div>
             ` : `
               <div class="gate-item ${fluidOk ? "ok" : "fail"}"><span>1. Đã bù dịch Ringer Lactate</span><strong>${fluidOk ? "Xong ✓" : "Chưa ✗"}</strong></div>
