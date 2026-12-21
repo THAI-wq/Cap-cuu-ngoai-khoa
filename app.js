@@ -891,7 +891,7 @@
     const patientMood = state.hp <= 35 || state.systolicBP < 75 ? "shock" : state.abcde.analgesia ? "calm" : "pain";
     const leftChar = { id: "nurse", name: "ĐD. Lan", role: "Điều dưỡng trực", mood: state.speaker === "nurse" ? state.mood : (state.systolicBP < 82 ? "alert" : "normal") };
     const rightChar = (state.stage === "stage4" && !state.consentDone && state.selectedDiagnosisId) || state.stage === "stage2"
-      ? { id: "family", name: "Cô Hạnh", role: "Người nhà BN", mood: state.speaker === "family" ? state.mood : "worried" }
+     ? { id: "family", name: c.familyName || "Cô Hạnh", role: "Người nhà BN", mood: state.speaker === "family" ? state.mood : "worried" }
       : (state.stage === "stage4" || state.stage === "stage5" || state.stage === "stage3")
       ? { id: "senior", name: "BS. Hùng", role: "Gây mê / Ngoại", mood: state.speaker === "senior" ? state.mood : "strict" }
       : { id: "patient", name: c.patientName, role: `${c.patientAge} tuổi`, mood: patientMood };
