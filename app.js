@@ -978,8 +978,11 @@
       `;
       center.querySelectorAll("[data-bay-open]").forEach((btn) => btn.addEventListener("click", () => openReportModal(btn.dataset.bayOpen)));
     } else if (state.stage === "stage4") {
-      const bpOk = state.systolicBP >= 90;
-      const coagOk = Boolean(state.cluesRevealed.coag_type);
+      const reqBP = c.orMinBP || 90;
+      const bpOk = state.systolicBP >= reqBP;
+      const coagOk = c.allowPendingCoag
+        ? Boolean(state.cluesRevealed.coag_type || state.pending.some((p) => p.slotId === "coag_type"))
+        : Boolean(state.cluesRevealed.coag_type);
       const fluidOk = state.abcde.iv;
       const analgesiaOk = state.abcde.analgesia;
       const allReady = isOR ? (bpOk && coagOk && fluidOk) : (fluidOk && analgesiaOk);
