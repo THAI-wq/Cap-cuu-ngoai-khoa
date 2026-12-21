@@ -1,0 +1,272 @@
+{
+  "diagnosisChoices": [
+    { "id": "perforated_ulcer", "label": "Thủng ổ loét dạ dày – tá tràng" },
+    { "id": "severe_pancreatitis", "label": "Viêm tụy cấp thể nặng" },
+    { "id": "mesenteric_ischemia", "label": "Thiếu máu mạc treo cấp" }
+  ],
+  "cases": [
+    {
+      "id": "case_01",
+      "codeLabel": "Ca trực #A",
+      "trueDiagnosisId": "perforated_ulcer",
+      "trueDiagnosis": "Thủng ổ loét dạ dày – tá tràng",
+      "correctDisposition": "emergency_surgery",
+      "initialState": {
+        "hp": 76,
+        "systolicBP": 86,
+        "diastolicBP": 56,
+        "heartRate": 115,
+        "spo2": 96,
+        "temp": "37.2°C",
+        "maxTurns": 7,
+        "presentingComplaint": "Nam, 54 tuổi. Đau thượng vị đột ngột dữ dội 3 giờ nay, vã mồ hôi, mệt lả."
+      },
+      "turnIntents": [
+        { "label": "Đau lan khắp bụng (-7 Sinh hiệu, -4 HA)", "hpDelta": -7, "bpDelta": -4, "hrDelta": 3 },
+        { "label": "Viêm phúc mạc tiến triển (-9 Sinh hiệu, -5 HA)", "hpDelta": -9, "bpDelta": -5, "hrDelta": 4 },
+        { "label": "Nhiễm khuẩn ổ bụng lan rộng (-10 Sinh hiệu, -6 HA)", "hpDelta": -10, "bpDelta": -6, "hrDelta": 4 },
+        { "label": "Tụt tưới máu mô (-12 Sinh hiệu, -6 HA)", "hpDelta": -12, "bpDelta": -6, "hrDelta": 5 },
+        { "label": "Sốc nhiễm khuẩn sớm (-13 Sinh hiệu, -7 HA)", "hpDelta": -13, "bpDelta": -7, "hrDelta": 5 },
+        { "label": "Suy tạng đe dọa (-15 Sinh hiệu, -8 HA)", "hpDelta": -15, "bpDelta": -8, "hrDelta": 6 },
+        { "label": "Giờ vàng cuối! Chốt ngay kẻo sốc không hồi phục", "hpDelta": -18, "bpDelta": -10, "hrDelta": 6 }
+      ],
+      "clueReveals": {
+        "history": "Đau thượng vị âm ỉ nhiều tháng, 1 tuần nay tự uống NSAID giảm đau khớp gối.",
+        "exam_abdomen": "Bụng co cứng như gỗ, phản ứng thành bụng toàn ổ bụng, mất vùng đục trước gan.",
+        "exam_cardio": "Nhịp tim nhanh xoang đều 115 l/p, không loạn nhịp, mạch quay nhanh nhẹ.",
+        "ng_tube": "Ra 250 mL dịch dạ dày đục lợn cợn vàng xanh, không thấy máu tươi.",
+        "pocus": "Dịch tự do lượng vừa khoang Morison và quanh gan, có xảo ảnh nghi khí tự do.",
+        "lactate_abg": "pH 7.33 | HCO₃⁻ 20 mmol/L | Lactate 3.1 mmol/L (tăng vừa).",
+        "xray_upright": "Liềm hơi rõ dưới cơ hoành phải — dấu hiệu điển hình thủng tạng rỗng!",
+        "lipase_labs": "BC 15.8 G/L | Lipase 98 U/L (BT: < 60, tăng nhẹ < 3 lần) | Amylase 140 U/L.",
+        "cta_abdomen": "Khí tự do ổ bụng lượng nhiều, mất liên tục thành trước hành tá tràng D1."
+      },
+      "tagReactions": {
+        "ng_tube": {
+          "hpDelta": 4,
+          "scoreBonus": 6,
+          "log": "Giảm áp dạ dày bước đầu giúp hạn chế dịch tiếp tục trào qua lỗ thủng."
+        },
+        "resuscitation_fluid": {
+          "hpDelta": 10,
+          "bpDelta": 16,
+          "hrDelta": -6,
+          "scoreBonus": 8,
+          "log": "Bù dịch Ringer Lactate cải thiện huyết động — an toàn hơn để đưa đi chụp hoặc mổ."
+        },
+        "analgesia_iv": {
+          "hpDelta": 6,
+          "hrDelta": -8,
+          "scoreBonus": 8,
+          "log": "Giảm đau TM giúp bệnh nhân đỡ kích thích mà không làm sai lệch chẩn đoán ngoại khoa."
+        },
+        "broad_antibiotics_ppi": {
+          "hpDelta": 8,
+          "scoreBonus": 14,
+          "log": "Rất chuẩn! Kháng sinh phổ rộng và PPI đường tĩnh mạch sớm kiểm soát viêm phúc mạc."
+        },
+        "endoscopy": {
+          "hpDelta": -35,
+          "bpDelta": -14,
+          "hrDelta": 12,
+          "scoreBonus": -25,
+          "type": "danger",
+          "log": "THẢM HỌA! Bơm hơi nội soi khi đang thủng tạng rỗng làm rách rộng lỗ thủng, khí tràn đầy ổ bụng!"
+        },
+        "vasopressor_early": {
+          "bpDelta": 18,
+          "hrDelta": 6,
+          "scoreBonus": -10,
+          "delayedHp": -12,
+          "delayedBp": -18,
+          "delayedLog": "Hiệu ứng ngược: dùng vận mạch liều cao khi chưa bù đủ dịch gây thiếu tưới máu mô nặng hơn!",
+          "log": "HA tăng giả tạo tức thì (+18 mmHg) nhưng đang che lấp tình trạng thiếu dịch nặng."
+        }
+      },
+      "dispositionFeedback": {
+        "emergency_surgery": "Hồi sức ngắn song song và chuyển mổ cấp cứu khâu lỗ thủng + rửa ổ bụng là quyết định cứu mạng!",
+        "conservative_icu": "SAI LẦM CHÍ MẠNG! Bỏ sót chỉ định mổ cấp cứu ở ca thủng tạng rỗng có viêm phúc mạc toàn thể dẫn tới sốc nhiễm khuẩn nặng."
+      },
+      "debriefPearls": [
+        "Bụng co cứng như gỗ + mất vùng đục trước gan + liềm hơi dưới hoành (hoặc khí tự do trên CT) = chỉ định mổ cấp cứu sau hồi sức tích cực ngắn.",
+        "Lipase có thể tăng nhẹ (< 3 lần giới hạn trên) trong thủng tạng rỗng — đừng vội kết luận viêm tụy cấp.",
+        "Tuyệt đối chống chỉ định nội soi dạ dày cấp cứu khi còn nghi ngờ thủng tạng rỗng."
+      ]
+    },
+    {
+      "id": "case_02",
+      "codeLabel": "Ca trực #B",
+      "trueDiagnosisId": "severe_pancreatitis",
+      "trueDiagnosis": "Viêm tụy cấp thể nặng",
+      "correctDisposition": "conservative_icu",
+      "initialState": {
+        "hp": 76,
+        "systolicBP": 86,
+        "diastolicBP": 56,
+        "heartRate": 116,
+        "spo2": 95,
+        "temp": "37.6°C",
+        "maxTurns": 7,
+        "presentingComplaint": "Nam, 52 tuổi. Đau thượng vị dữ dội 4 giờ nay, vã mồ hôi, nôn khan nhiều."
+      },
+      "turnIntents": [
+        { "label": "Thoát dịch khoang thứ ba (-7 Sinh hiệu, -5 HA)", "hpDelta": -7, "bpDelta": -5, "hrDelta": 3 },
+        { "label": "Cô đặc máu & giảm tưới máu (-9 Sinh hiệu, -6 HA)", "hpDelta": -9, "bpDelta": -6, "hrDelta": 4 },
+        { "label": "Phản ứng viêm toàn thân SIRS (-10 Sinh hiệu, -6 HA)", "hpDelta": -10, "bpDelta": -6, "hrDelta": 4 },
+        { "label": "Rối loạn chức năng tạng sớm (-12 Sinh hiệu, -6 HA)", "hpDelta": -12, "bpDelta": -6, "hrDelta": 5 },
+        { "label": "Nguy cơ suy hô hấp / thận cấp (-13 Sinh hiệu, -7 HA)", "hpDelta": -13, "bpDelta": -7, "hrDelta": 5 },
+        { "label": "Suy đa tạng đe dọa (-15 Sinh hiệu, -8 HA)", "hpDelta": -15, "bpDelta": -8, "hrDelta": 6 },
+        { "label": "Giờ vàng cuối! Cần chốt ICU ngay", "hpDelta": -18, "bpDelta": -10, "hrDelta": 6 }
+      ],
+      "clueReveals": {
+        "history": "Uống nhiều rượu dịp cuối tuần, tiền sử đau thượng vị sau bữa ăn nhiều dầu mỡ.",
+        "exam_abdomen": "Đau thượng vị lan xuyên sau lưng, bụng chướng vừa nhưng ấn mềm/đề kháng nhẹ khu trú thượng vị, còn vùng đục trước gan.",
+        "exam_cardio": "Nhịp tim nhanh xoang đều 116 l/p, không có loạn nhịp tim.",
+        "ng_tube": "Ra 200 mL dịch trong lẫn dịch mật xanh, giảm nhẹ cảm giác buồn nôn.",
+        "pocus": "Túi mật có vài sỏi nhỏ vách mỏng, ít dịch quanh tụy; KHÔNG thấy khí tự do ổ bụng.",
+        "lactate_abg": "pH 7.34 | HCO₃⁻ 21 mmol/L | Lactate 2.8 mmol/L | Giảm oxy máu nhẹ.",
+        "xray_upright": "Không thấy liềm hơi dưới hoành; vài quai ruột non chướng hơi khu trú (quai ruột canh gác).",
+        "lipase_labs": "Lipase 1.420 U/L (BT: < 60 — TĂNG > 3 LẦN!) | Amylase 860 U/L | Hct 48% (cô đặc máu) | BC 16.4 G/L.",
+        "cta_abdomen": "Tụy phù nề lớn, thâm nhiễm mỡ quanh tụy, có vùng giảm tưới máu nhẹ; KHÔNG khí tự do, mạch mạc treo thông thoáng."
+      },
+      "tagReactions": {
+        "ng_tube": {
+          "hpDelta": 4,
+          "scoreBonus": 5,
+          "log": "Giảm áp dạ dày giúp bệnh nhân đỡ nôn (lưu ý không cần đặt thường quy nếu không nôn nhiều)."
+        },
+        "resuscitation_fluid": {
+          "hpDelta": 12,
+          "bpDelta": 16,
+          "hrDelta": -8,
+          "scoreBonus": 12,
+          "log": "Rất chuẩn! Bù dịch Ringer Lactate có mục tiêu là nền tảng điều trị viêm tụy cấp sớm."
+        },
+        "analgesia_iv": {
+          "hpDelta": 8,
+          "hrDelta": -10,
+          "scoreBonus": 10,
+          "log": "Kiểm soát đau đường tĩnh mạch tốt giúp giảm đáp ứng stress và cải thiện hô hấp."
+        },
+        "broad_antibiotics_ppi": {
+          "hpDelta": 0,
+          "scoreBonus": -8,
+          "type": "warn",
+          "log": "Cân nhắc lại: chưa có bằng chứng nhiễm trùng đường mật hay hoại tử tụy nhiễm khuẩn, không nên lạm dụng kháng sinh dự phòng!"
+        },
+        "endoscopy": {
+          "hpDelta": -12,
+          "bpDelta": -8,
+          "scoreBonus": -12,
+          "type": "danger",
+          "log": "Nội soi dạ dày cấp cứu không giúp chẩn đoán viêm tụy cấp và tăng rủi ro sặc/tụt áp."
+        },
+        "vasopressor_early": {
+          "bpDelta": 18,
+          "hrDelta": 6,
+          "scoreBonus": -10,
+          "delayedHp": -14,
+          "delayedBp": -18,
+          "delayedLog": "Dùng vận mạch khi chưa bù dịch thoát khoang thứ ba làm giảm tưới máu tụy và thận!",
+          "log": "HA tăng giả tạo tức thì (+18 mmHg) nhưng vi tuần hoàn tụy đang xấu đi."
+        }
+      },
+      "dispositionFeedback": {
+        "conservative_icu": "Chính xác! Viêm tụy cấp thể nặng điều trị bảo tồn tích cực tại ICU (bù dịch Ringer Lactate có mục tiêu, giảm đau, theo dõi suy tạng) — tránh mở bụng cấp cứu!",
+        "emergency_surgery": "BẪY BỤNG GIẢ NGOẠI KHOA! Đẩy nhầm ca viêm tụy cấp lên bàn mổ cấp cứu làm tăng mạnh tỷ lệ biến chứng suy đa tạng và tử vong."
+      },
+      "debriefPearls": [
+        "Chẩn đoán viêm tụy cấp khi có ≥ 2/3 tiêu chuẩn: đau bụng điển hình lan lưng, Lipase/Amylase ≥ 3 lần giới hạn trên, hoặc hình ảnh học phù hợp.",
+        "Chiến lược bù dịch hiện đại ưu tiên Ringer Lactate có mục tiêu và theo dõi sát quá tải dịch thay vì truyền ồ ạt.",
+        "Không dùng kháng sinh dự phòng thường quy trong viêm tụy cấp khi chưa có bằng chứng nhiễm trùng."
+      ]
+    },
+    {
+      "id": "case_03",
+      "codeLabel": "Ca trực #C",
+      "trueDiagnosisId": "mesenteric_ischemia",
+      "trueDiagnosis": "Thiếu máu mạc treo cấp",
+      "correctDisposition": "emergency_surgery",
+      "initialState": {
+        "hp": 74,
+        "systolicBP": 86,
+        "diastolicBP": 58,
+        "heartRate": 118,
+        "spo2": 96,
+        "temp": "37.0°C",
+        "maxTurns": 7,
+        "presentingComplaint": "Nam, 56 tuổi. Đau thượng vị đột ngột dữ dội 3 giờ nay, vã mồ hôi, vật vã."
+      },
+      "turnIntents": [
+        { "label": "Thiếu máu ruột non tiến triển (-8 Sinh hiệu, -4 HA)", "hpDelta": -8, "bpDelta": -4, "hrDelta": 4 },
+        { "label": "Toan chuyển hóa tăng nhanh (-10 Sinh hiệu, -5 HA)", "hpDelta": -10, "bpDelta": -5, "hrDelta": 4 },
+        { "label": "Nguy cơ hoại tử niêm mạc ruột (-11 Sinh hiệu, -6 HA)", "hpDelta": -11, "bpDelta": -6, "hrDelta": 5 },
+        { "label": "Vi khuẩn xuyên thành ruột (-13 Sinh hiệu, -6 HA)", "hpDelta": -13, "bpDelta": -6, "hrDelta": 5 },
+        { "label": "Sốc nhiễm độc/hoại tử ruột (-14 Sinh hiệu, -7 HA)", "hpDelta": -14, "bpDelta": -7, "hrDelta": 6 },
+        { "label": "Toan máu nặng, suy đa tạng (-16 Sinh hiệu, -8 HA)", "hpDelta": -16, "bpDelta": -8, "hrDelta": 6 },
+        { "label": "Giờ vàng cuối! Chậm thêm là hoại tử ruột toàn bộ", "hpDelta": -18, "bpDelta": -10, "hrDelta": 6 }
+      ],
+      "clueReveals": {
+        "history": "Tiền sử bệnh tim, tự ngưng thuốc 'làm loãng máu' 1 tuần trước vì sợ đau dạ dày; có đi lỏng nhẹ 1 lần.",
+        "exam_abdomen": "Đau dữ dội KHÔNG tương xứng với khám bụng: bụng còn mềm, ấn chỉ tức nhẹ, chưa có phản ứng thành bụng!",
+        "exam_cardio": "Tim loạn nhịp hoàn toàn không đều 118–130 l/p, mạch quay không đều — RUNG NHĨ!",
+        "ng_tube": "Ra ít dịch dạ dày vàng lẫn vài vệt máu cũ.",
+        "pocus": "Không sỏi túi mật, không khí tự do, ít dịch giữa quai ruột giãn nhẹ giảm nhu động; ĐMC bụng bình thường.",
+        "lactate_abg": "pH 7.26 | HCO₃⁻ 16 mmol/L | Lactate 6.4 mmol/L — TOAN CHUYỂN HÓA NẶNG!",
+        "xray_upright": "Không liềm hơi dưới hoành; vài quai ruột non chướng hơi nhẹ không đặc hiệu.",
+        "lipase_labs": "BC 19.2 G/L (tăng cao chuyển trái) | Lipase 82 U/L (BT: < 60) | Amylase 135 U/L.",
+        "cta_abdomen": "Huyết khối tắc đoạn gần động mạch mạc treo tràng trên (SMA), thành quai ruột non ngấm thuốc kém!"
+      },
+      "tagReactions": {
+        "ng_tube": {
+          "hpDelta": 3,
+          "scoreBonus": 5,
+          "log": "Giảm áp nhẹ dạ dày – ruột và theo dõi dịch xuất huyết."
+        },
+        "resuscitation_fluid": {
+          "hpDelta": 10,
+          "bpDelta": 16,
+          "hrDelta": -6,
+          "scoreBonus": 10,
+          "log": "Hồi sức dịch sớm cải thiện huyết động để chuẩn bị chụp CTA và tái thông mạch."
+        },
+        "analgesia_iv": {
+          "hpDelta": 6,
+          "hrDelta": -6,
+          "scoreBonus": 8,
+          "log": "Giảm đau TM cần thiết vì bệnh nhân đau do thiếu máu tạng rất dữ dội."
+        },
+        "broad_antibiotics_ppi": {
+          "hpDelta": 8,
+          "scoreBonus": 12,
+          "log": "Đúng bài! Kháng sinh phổ rộng sớm giúp hạn chế vi khuẩn xuyên thành ruột thiếu máu."
+        },
+        "endoscopy": {
+          "hpDelta": -18,
+          "bpDelta": -10,
+          "scoreBonus": -15,
+          "type": "danger",
+          "log": "Sai hướng và đốt giờ vàng! Nội soi dạ dày không thấy tổn thương tắc mạch mạc treo."
+        },
+        "vasopressor_early": {
+          "bpDelta": 18,
+          "hrDelta": 8,
+          "scoreBonus": -15,
+          "delayedHp": -22,
+          "delayedBp": -20,
+          "delayedLog": "BIẾN CỐ NẶNG! Co mạch tạng do vận mạch liều cao khi chưa đủ dịch đẩy nhanh hoại tử ruột non!",
+          "log": "HA tăng giả tạo (+18 mmHg) nhưng mạch mạc treo đang co thắt dữ dội!"
+        }
+      },
+      "dispositionFeedback": {
+        "emergency_surgery": "Tuyệt vời! Phát hiện sớm thiếu máu mạc treo cấp và chuyển mổ/can thiệp tái thông mạch khẩn là cách duy nhất giữ lại đoạn ruột sống.",
+        "conservative_icu": "SAI LẦM CHÍ MẠNG! Bị đánh lừa bởi 'bụng còn mềm' nên theo dõi bảo tồn khiến ruột non hoại tử diện rộng."
+      },
+      "debriefPearls": [
+        "Kinh điển: 'Đau dữ dội không tương xứng với khám bụng' + rung nhĩ/ngưng kháng đông + toan chuyển hóa/tăng Lactate = nghĩ ngay thiếu máu mạc treo cấp.",
+        "Phương tiện chẩn đoán hàng đầu là CTA bụng (CT thì động mạch có cản quang), KHÔNG phải CT không thuốc.",
+        "Tránh lạm dụng thuốc gây co mạch tạng khi chưa hồi sức đủ dịch; hồi sức, kháng sinh phổ rộng và hội chẩn tái thông mạch/mổ khẩn."
+      ]
+    }
+  ]
+}
